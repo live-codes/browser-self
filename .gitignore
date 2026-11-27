@@ -1,0 +1,10 @@
+# Vendored interpreter source (copied from .self-py), the generated bundle, and
+# the temporary research checkouts.
+.self-src/
+.self-py/
+self-master/
+self.tar.gz
+vendor/self/bundle.json
+__pycache__/
+*.pyc
+node_modules/

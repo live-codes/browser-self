@@ -1,0 +1,3808 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> code
+Rule 1     code -> expression PERIOD code
+Rule 2     code -> expression PERIOD
+Rule 3     code -> expression
+Rule 4     code -> CARET expression PERIOD
+Rule 5     code -> CARET expression
+Rule 6     expression -> constant
+Rule 7     expression -> unary-message
+Rule 8     expression -> LPAREN expression RPAREN
+Rule 9     expression -> binary-message
+Rule 10    expression -> keyword-message
+Rule 11    unary-message -> expression IDENTIFIER
+Rule 12    unary-message -> IDENTIFIER
+Rule 13    unary-message -> RESEND_UNARY
+Rule 14    constant -> object
+Rule 15    object -> regular-object
+Rule 16    object -> block
+Rule 17    constant -> INTEGER
+Rule 18    constant -> INTEGER_WITH_BASE
+Rule 19    constant -> DECIMAL
+Rule 20    constant -> FLOAT
+Rule 21    constant -> string
+Rule 22    string -> STRING
+Rule 23    binary-message -> expression OPERATOR expression
+Rule 24    binary-message -> expression LARROW expression
+Rule 25    binary-message -> expression EQUAL expression
+Rule 26    binary-message -> OPERATOR expression
+Rule 27    binary-message -> LARROW expression
+Rule 28    binary-message -> EQUAL expression
+Rule 29    binary-message -> RESEND_BINARY expression
+Rule 30    keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list
+Rule 31    keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list
+Rule 32    keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list
+Rule 33    cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list
+Rule 34    cap-keyword-expression-list -> <empty>
+Rule 35    regular-object -> LPAREN RPAREN
+Rule 36    regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN
+Rule 37    regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+Rule 38    regular-object -> LPAREN PIPE slot-list PIPE RPAREN
+Rule 39    regular-object -> LPAREN PIPE slot-list PIPE code RPAREN
+Rule 40    object-annotation -> LCBRAC RCBRAC EQUAL string
+Rule 41    object-annotation -> LCBRAC RCBRAC EQUAL string PERIOD
+Rule 42    block -> LBRAC PIPE slot-list PIPE RBRAC
+Rule 43    block -> LBRAC PIPE slot-list PIPE code RBRAC
+Rule 44    block -> LBRAC code RBRAC
+Rule 45    block -> LBRAC RBRAC
+Rule 46    slot-list -> unannotated-slot-list slot-list
+Rule 47    slot-list -> <empty>
+Rule 48    slot-list -> annotated-slot-list slot-list
+Rule 49    annotated-slot-list -> LCBRAC string slot-list RCBRAC
+Rule 50    unannotated-slot-list -> slot PERIOD unannotated-slot-list
+Rule 51    unannotated-slot-list -> slot
+Rule 52    unannotated-slot-list -> slot PERIOD
+Rule 53    slot -> data-slot
+Rule 54    slot -> binary-slot
+Rule 55    slot -> keyword-slot
+Rule 56    slot -> argument-slot
+Rule 57    data-slot -> slot-name
+Rule 58    data-slot -> slot-name LARROW expression
+Rule 59    data-slot -> slot-name EQUAL expression
+Rule 60    binary-slot -> OPERATOR EQUAL regular-object
+Rule 61    binary-slot -> LARROW EQUAL regular-object
+Rule 62    binary-slot -> EQUAL EQUAL regular-object
+Rule 63    binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object
+Rule 64    binary-slot -> LARROW IDENTIFIER EQUAL regular-object
+Rule 65    binary-slot -> EQUAL IDENTIFIER EQUAL regular-object
+Rule 66    keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object
+Rule 67    keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object
+Rule 68    cap-keyword-list -> CAP_KEYWORD cap-keyword-list
+Rule 69    cap-keyword-list -> <empty>
+Rule 70    cap-keyword-id-list -> CAP_KEYWORD IDENTIFIER cap-keyword-id-list
+Rule 71    cap-keyword-id-list -> <empty>
+Rule 72    argument-slot -> COLON IDENTIFIER
+Rule 73    slot-name -> IDENTIFIER
+Rule 74    slot-name -> PARENT_NAME
+
+Terminals, with rules where they appear
+
+CAP_KEYWORD          : 33 68 70
+CARET                : 4 5
+COLON                : 72
+DECIMAL              : 19
+EQUAL                : 25 28 40 41 59 60 61 62 62 63 64 65 65 66 67
+FLOAT                : 20
+IDENTIFIER           : 11 12 63 64 65 67 70 72 73
+INTEGER              : 17
+INTEGER_WITH_BASE    : 18
+LARROW               : 24 27 58 61 64
+LBRAC                : 42 43 44 45
+LCBRAC               : 40 41 49
+LPAREN               : 8 35 36 37 38 39
+OPERATOR             : 23 26 60 63
+PARENT_NAME          : 74
+PERIOD               : 1 2 4 41 50 52
+PIPE                 : 36 36 37 37 38 38 39 39 42 42 43 43
+RBRAC                : 42 43 44 45
+RCBRAC               : 40 41 49
+RESEND_BINARY        : 29
+RESEND_KEYWORD       : 32
+RESEND_UNARY         : 13
+RPAREN               : 8 35 36 37 38 39
+SMALL_KEYWORD        : 30 31 66 67
+STRING               : 22
+error                : 
+
+Nonterminals, with rules where they appear
+
+annotated-slot-list  : 48
+argument-slot        : 56
+binary-message       : 9
+binary-slot          : 54
+block                : 16
+cap-keyword-expression-list : 30 31 32 33
+cap-keyword-id-list  : 67 70
+cap-keyword-list     : 66 68
+code                 : 1 37 39 43 44 0
+constant             : 6
+data-slot            : 53
+expression           : 1 2 3 4 5 8 11 23 23 24 24 25 25 26 27 28 29 30 30 31 32 33 58 59
+keyword-message      : 10
+keyword-slot         : 55
+object               : 14
+object-annotation    : 36 37
+regular-object       : 15 60 61 62 63 64 65 66 67
+slot                 : 50 51 52
+slot-list            : 36 37 38 39 42 43 46 48 49
+slot-name            : 57 58 59
+string               : 21 40 41 49
+unannotated-slot-list : 46 50
+unary-message        : 7
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . code
+    (1) code -> . expression PERIOD code
+    (2) code -> . expression PERIOD
+    (3) code -> . expression
+    (4) code -> . CARET expression PERIOD
+    (5) code -> . CARET expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    CARET           shift and go to state 3
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    code                           shift and go to state 1
+    expression                     shift and go to state 2
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 1
+
+    (0) S' -> code .
+
+
+
+state 2
+
+    (1) code -> expression . PERIOD code
+    (2) code -> expression . PERIOD
+    (3) code -> expression .
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+
+    PERIOD          shift and go to state 27
+    $end            reduce using rule 3 (code -> expression .)
+    RBRAC           reduce using rule 3 (code -> expression .)
+    RPAREN          reduce using rule 3 (code -> expression .)
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+    LARROW          shift and go to state 30
+    EQUAL           shift and go to state 31
+    SMALL_KEYWORD   shift and go to state 32
+
+
+state 3
+
+    (4) code -> CARET . expression PERIOD
+    (5) code -> CARET . expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 33
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 4
+
+    (6) expression -> constant .
+
+    PERIOD          reduce using rule 6 (expression -> constant .)
+    IDENTIFIER      reduce using rule 6 (expression -> constant .)
+    OPERATOR        reduce using rule 6 (expression -> constant .)
+    LARROW          reduce using rule 6 (expression -> constant .)
+    EQUAL           reduce using rule 6 (expression -> constant .)
+    SMALL_KEYWORD   reduce using rule 6 (expression -> constant .)
+    $end            reduce using rule 6 (expression -> constant .)
+    RBRAC           reduce using rule 6 (expression -> constant .)
+    RPAREN          reduce using rule 6 (expression -> constant .)
+    CAP_KEYWORD     reduce using rule 6 (expression -> constant .)
+    LCBRAC          reduce using rule 6 (expression -> constant .)
+    COLON           reduce using rule 6 (expression -> constant .)
+    PARENT_NAME     reduce using rule 6 (expression -> constant .)
+    PIPE            reduce using rule 6 (expression -> constant .)
+    RCBRAC          reduce using rule 6 (expression -> constant .)
+
+
+state 5
+
+    (7) expression -> unary-message .
+
+    PERIOD          reduce using rule 7 (expression -> unary-message .)
+    IDENTIFIER      reduce using rule 7 (expression -> unary-message .)
+    OPERATOR        reduce using rule 7 (expression -> unary-message .)
+    LARROW          reduce using rule 7 (expression -> unary-message .)
+    EQUAL           reduce using rule 7 (expression -> unary-message .)
+    SMALL_KEYWORD   reduce using rule 7 (expression -> unary-message .)
+    $end            reduce using rule 7 (expression -> unary-message .)
+    RBRAC           reduce using rule 7 (expression -> unary-message .)
+    RPAREN          reduce using rule 7 (expression -> unary-message .)
+    CAP_KEYWORD     reduce using rule 7 (expression -> unary-message .)
+    LCBRAC          reduce using rule 7 (expression -> unary-message .)
+    COLON           reduce using rule 7 (expression -> unary-message .)
+    PARENT_NAME     reduce using rule 7 (expression -> unary-message .)
+    PIPE            reduce using rule 7 (expression -> unary-message .)
+    RCBRAC          reduce using rule 7 (expression -> unary-message .)
+
+
+state 6
+
+    (8) expression -> LPAREN . expression RPAREN
+    (35) regular-object -> LPAREN . RPAREN
+    (36) regular-object -> LPAREN . PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> LPAREN . PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> LPAREN . PIPE slot-list PIPE RPAREN
+    (39) regular-object -> LPAREN . PIPE slot-list PIPE code RPAREN
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    RPAREN          shift and go to state 35
+    PIPE            shift and go to state 36
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 34
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 7
+
+    (9) expression -> binary-message .
+
+    PERIOD          reduce using rule 9 (expression -> binary-message .)
+    IDENTIFIER      reduce using rule 9 (expression -> binary-message .)
+    OPERATOR        reduce using rule 9 (expression -> binary-message .)
+    LARROW          reduce using rule 9 (expression -> binary-message .)
+    EQUAL           reduce using rule 9 (expression -> binary-message .)
+    SMALL_KEYWORD   reduce using rule 9 (expression -> binary-message .)
+    $end            reduce using rule 9 (expression -> binary-message .)
+    RBRAC           reduce using rule 9 (expression -> binary-message .)
+    RPAREN          reduce using rule 9 (expression -> binary-message .)
+    CAP_KEYWORD     reduce using rule 9 (expression -> binary-message .)
+    LCBRAC          reduce using rule 9 (expression -> binary-message .)
+    COLON           reduce using rule 9 (expression -> binary-message .)
+    PARENT_NAME     reduce using rule 9 (expression -> binary-message .)
+    PIPE            reduce using rule 9 (expression -> binary-message .)
+    RCBRAC          reduce using rule 9 (expression -> binary-message .)
+
+
+state 8
+
+    (10) expression -> keyword-message .
+
+    PERIOD          reduce using rule 10 (expression -> keyword-message .)
+    IDENTIFIER      reduce using rule 10 (expression -> keyword-message .)
+    OPERATOR        reduce using rule 10 (expression -> keyword-message .)
+    LARROW          reduce using rule 10 (expression -> keyword-message .)
+    EQUAL           reduce using rule 10 (expression -> keyword-message .)
+    SMALL_KEYWORD   reduce using rule 10 (expression -> keyword-message .)
+    $end            reduce using rule 10 (expression -> keyword-message .)
+    RBRAC           reduce using rule 10 (expression -> keyword-message .)
+    RPAREN          reduce using rule 10 (expression -> keyword-message .)
+    CAP_KEYWORD     reduce using rule 10 (expression -> keyword-message .)
+    LCBRAC          reduce using rule 10 (expression -> keyword-message .)
+    COLON           reduce using rule 10 (expression -> keyword-message .)
+    PARENT_NAME     reduce using rule 10 (expression -> keyword-message .)
+    PIPE            reduce using rule 10 (expression -> keyword-message .)
+    RCBRAC          reduce using rule 10 (expression -> keyword-message .)
+
+
+state 9
+
+    (14) constant -> object .
+
+    PERIOD          reduce using rule 14 (constant -> object .)
+    IDENTIFIER      reduce using rule 14 (constant -> object .)
+    OPERATOR        reduce using rule 14 (constant -> object .)
+    LARROW          reduce using rule 14 (constant -> object .)
+    EQUAL           reduce using rule 14 (constant -> object .)
+    SMALL_KEYWORD   reduce using rule 14 (constant -> object .)
+    $end            reduce using rule 14 (constant -> object .)
+    RBRAC           reduce using rule 14 (constant -> object .)
+    RPAREN          reduce using rule 14 (constant -> object .)
+    CAP_KEYWORD     reduce using rule 14 (constant -> object .)
+    LCBRAC          reduce using rule 14 (constant -> object .)
+    COLON           reduce using rule 14 (constant -> object .)
+    PARENT_NAME     reduce using rule 14 (constant -> object .)
+    PIPE            reduce using rule 14 (constant -> object .)
+    RCBRAC          reduce using rule 14 (constant -> object .)
+
+
+state 10
+
+    (17) constant -> INTEGER .
+
+    PERIOD          reduce using rule 17 (constant -> INTEGER .)
+    IDENTIFIER      reduce using rule 17 (constant -> INTEGER .)
+    OPERATOR        reduce using rule 17 (constant -> INTEGER .)
+    LARROW          reduce using rule 17 (constant -> INTEGER .)
+    EQUAL           reduce using rule 17 (constant -> INTEGER .)
+    SMALL_KEYWORD   reduce using rule 17 (constant -> INTEGER .)
+    $end            reduce using rule 17 (constant -> INTEGER .)
+    RBRAC           reduce using rule 17 (constant -> INTEGER .)
+    RPAREN          reduce using rule 17 (constant -> INTEGER .)
+    CAP_KEYWORD     reduce using rule 17 (constant -> INTEGER .)
+    LCBRAC          reduce using rule 17 (constant -> INTEGER .)
+    COLON           reduce using rule 17 (constant -> INTEGER .)
+    PARENT_NAME     reduce using rule 17 (constant -> INTEGER .)
+    PIPE            reduce using rule 17 (constant -> INTEGER .)
+    RCBRAC          reduce using rule 17 (constant -> INTEGER .)
+
+
+state 11
+
+    (18) constant -> INTEGER_WITH_BASE .
+
+    PERIOD          reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    IDENTIFIER      reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    OPERATOR        reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    LARROW          reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    EQUAL           reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    SMALL_KEYWORD   reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    $end            reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    RBRAC           reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    RPAREN          reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    CAP_KEYWORD     reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    LCBRAC          reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    COLON           reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    PARENT_NAME     reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    PIPE            reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+    RCBRAC          reduce using rule 18 (constant -> INTEGER_WITH_BASE .)
+
+
+state 12
+
+    (19) constant -> DECIMAL .
+
+    PERIOD          reduce using rule 19 (constant -> DECIMAL .)
+    IDENTIFIER      reduce using rule 19 (constant -> DECIMAL .)
+    OPERATOR        reduce using rule 19 (constant -> DECIMAL .)
+    LARROW          reduce using rule 19 (constant -> DECIMAL .)
+    EQUAL           reduce using rule 19 (constant -> DECIMAL .)
+    SMALL_KEYWORD   reduce using rule 19 (constant -> DECIMAL .)
+    $end            reduce using rule 19 (constant -> DECIMAL .)
+    RBRAC           reduce using rule 19 (constant -> DECIMAL .)
+    RPAREN          reduce using rule 19 (constant -> DECIMAL .)
+    CAP_KEYWORD     reduce using rule 19 (constant -> DECIMAL .)
+    LCBRAC          reduce using rule 19 (constant -> DECIMAL .)
+    COLON           reduce using rule 19 (constant -> DECIMAL .)
+    PARENT_NAME     reduce using rule 19 (constant -> DECIMAL .)
+    PIPE            reduce using rule 19 (constant -> DECIMAL .)
+    RCBRAC          reduce using rule 19 (constant -> DECIMAL .)
+
+
+state 13
+
+    (20) constant -> FLOAT .
+
+    PERIOD          reduce using rule 20 (constant -> FLOAT .)
+    IDENTIFIER      reduce using rule 20 (constant -> FLOAT .)
+    OPERATOR        reduce using rule 20 (constant -> FLOAT .)
+    LARROW          reduce using rule 20 (constant -> FLOAT .)
+    EQUAL           reduce using rule 20 (constant -> FLOAT .)
+    SMALL_KEYWORD   reduce using rule 20 (constant -> FLOAT .)
+    $end            reduce using rule 20 (constant -> FLOAT .)
+    RBRAC           reduce using rule 20 (constant -> FLOAT .)
+    RPAREN          reduce using rule 20 (constant -> FLOAT .)
+    CAP_KEYWORD     reduce using rule 20 (constant -> FLOAT .)
+    LCBRAC          reduce using rule 20 (constant -> FLOAT .)
+    COLON           reduce using rule 20 (constant -> FLOAT .)
+    PARENT_NAME     reduce using rule 20 (constant -> FLOAT .)
+    PIPE            reduce using rule 20 (constant -> FLOAT .)
+    RCBRAC          reduce using rule 20 (constant -> FLOAT .)
+
+
+state 14
+
+    (21) constant -> string .
+
+    PERIOD          reduce using rule 21 (constant -> string .)
+    IDENTIFIER      reduce using rule 21 (constant -> string .)
+    OPERATOR        reduce using rule 21 (constant -> string .)
+    LARROW          reduce using rule 21 (constant -> string .)
+    EQUAL           reduce using rule 21 (constant -> string .)
+    SMALL_KEYWORD   reduce using rule 21 (constant -> string .)
+    $end            reduce using rule 21 (constant -> string .)
+    RBRAC           reduce using rule 21 (constant -> string .)
+    RPAREN          reduce using rule 21 (constant -> string .)
+    CAP_KEYWORD     reduce using rule 21 (constant -> string .)
+    LCBRAC          reduce using rule 21 (constant -> string .)
+    COLON           reduce using rule 21 (constant -> string .)
+    PARENT_NAME     reduce using rule 21 (constant -> string .)
+    PIPE            reduce using rule 21 (constant -> string .)
+    RCBRAC          reduce using rule 21 (constant -> string .)
+
+
+state 15
+
+    (12) unary-message -> IDENTIFIER .
+
+    PERIOD          reduce using rule 12 (unary-message -> IDENTIFIER .)
+    IDENTIFIER      reduce using rule 12 (unary-message -> IDENTIFIER .)
+    OPERATOR        reduce using rule 12 (unary-message -> IDENTIFIER .)
+    LARROW          reduce using rule 12 (unary-message -> IDENTIFIER .)
+    EQUAL           reduce using rule 12 (unary-message -> IDENTIFIER .)
+    SMALL_KEYWORD   reduce using rule 12 (unary-message -> IDENTIFIER .)
+    $end            reduce using rule 12 (unary-message -> IDENTIFIER .)
+    RBRAC           reduce using rule 12 (unary-message -> IDENTIFIER .)
+    RPAREN          reduce using rule 12 (unary-message -> IDENTIFIER .)
+    CAP_KEYWORD     reduce using rule 12 (unary-message -> IDENTIFIER .)
+    LCBRAC          reduce using rule 12 (unary-message -> IDENTIFIER .)
+    COLON           reduce using rule 12 (unary-message -> IDENTIFIER .)
+    PARENT_NAME     reduce using rule 12 (unary-message -> IDENTIFIER .)
+    PIPE            reduce using rule 12 (unary-message -> IDENTIFIER .)
+    RCBRAC          reduce using rule 12 (unary-message -> IDENTIFIER .)
+
+
+state 16
+
+    (13) unary-message -> RESEND_UNARY .
+
+    PERIOD          reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    IDENTIFIER      reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    OPERATOR        reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    LARROW          reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    EQUAL           reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    SMALL_KEYWORD   reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    $end            reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    RBRAC           reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    RPAREN          reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    CAP_KEYWORD     reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    LCBRAC          reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    COLON           reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    PARENT_NAME     reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    PIPE            reduce using rule 13 (unary-message -> RESEND_UNARY .)
+    RCBRAC          reduce using rule 13 (unary-message -> RESEND_UNARY .)
+
+
+state 17
+
+    (26) binary-message -> OPERATOR . expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 37
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 18
+
+    (27) binary-message -> LARROW . expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 38
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 19
+
+    (28) binary-message -> EQUAL . expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 39
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 20
+
+    (29) binary-message -> RESEND_BINARY . expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 40
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 21
+
+    (31) keyword-message -> SMALL_KEYWORD . expression cap-keyword-expression-list
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 41
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 22
+
+    (32) keyword-message -> RESEND_KEYWORD . expression cap-keyword-expression-list
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 42
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 23
+
+    (15) object -> regular-object .
+
+    PERIOD          reduce using rule 15 (object -> regular-object .)
+    IDENTIFIER      reduce using rule 15 (object -> regular-object .)
+    OPERATOR        reduce using rule 15 (object -> regular-object .)
+    LARROW          reduce using rule 15 (object -> regular-object .)
+    EQUAL           reduce using rule 15 (object -> regular-object .)
+    SMALL_KEYWORD   reduce using rule 15 (object -> regular-object .)
+    $end            reduce using rule 15 (object -> regular-object .)
+    RBRAC           reduce using rule 15 (object -> regular-object .)
+    RPAREN          reduce using rule 15 (object -> regular-object .)
+    CAP_KEYWORD     reduce using rule 15 (object -> regular-object .)
+    LCBRAC          reduce using rule 15 (object -> regular-object .)
+    COLON           reduce using rule 15 (object -> regular-object .)
+    PARENT_NAME     reduce using rule 15 (object -> regular-object .)
+    PIPE            reduce using rule 15 (object -> regular-object .)
+    RCBRAC          reduce using rule 15 (object -> regular-object .)
+
+
+state 24
+
+    (16) object -> block .
+
+    PERIOD          reduce using rule 16 (object -> block .)
+    IDENTIFIER      reduce using rule 16 (object -> block .)
+    OPERATOR        reduce using rule 16 (object -> block .)
+    LARROW          reduce using rule 16 (object -> block .)
+    EQUAL           reduce using rule 16 (object -> block .)
+    SMALL_KEYWORD   reduce using rule 16 (object -> block .)
+    $end            reduce using rule 16 (object -> block .)
+    RBRAC           reduce using rule 16 (object -> block .)
+    RPAREN          reduce using rule 16 (object -> block .)
+    CAP_KEYWORD     reduce using rule 16 (object -> block .)
+    LCBRAC          reduce using rule 16 (object -> block .)
+    COLON           reduce using rule 16 (object -> block .)
+    PARENT_NAME     reduce using rule 16 (object -> block .)
+    PIPE            reduce using rule 16 (object -> block .)
+    RCBRAC          reduce using rule 16 (object -> block .)
+
+
+state 25
+
+    (22) string -> STRING .
+
+    PERIOD          reduce using rule 22 (string -> STRING .)
+    IDENTIFIER      reduce using rule 22 (string -> STRING .)
+    OPERATOR        reduce using rule 22 (string -> STRING .)
+    LARROW          reduce using rule 22 (string -> STRING .)
+    EQUAL           reduce using rule 22 (string -> STRING .)
+    SMALL_KEYWORD   reduce using rule 22 (string -> STRING .)
+    $end            reduce using rule 22 (string -> STRING .)
+    RBRAC           reduce using rule 22 (string -> STRING .)
+    RPAREN          reduce using rule 22 (string -> STRING .)
+    CAP_KEYWORD     reduce using rule 22 (string -> STRING .)
+    LCBRAC          reduce using rule 22 (string -> STRING .)
+    COLON           reduce using rule 22 (string -> STRING .)
+    PARENT_NAME     reduce using rule 22 (string -> STRING .)
+    PIPE            reduce using rule 22 (string -> STRING .)
+    RCBRAC          reduce using rule 22 (string -> STRING .)
+
+
+state 26
+
+    (42) block -> LBRAC . PIPE slot-list PIPE RBRAC
+    (43) block -> LBRAC . PIPE slot-list PIPE code RBRAC
+    (44) block -> LBRAC . code RBRAC
+    (45) block -> LBRAC . RBRAC
+    (1) code -> . expression PERIOD code
+    (2) code -> . expression PERIOD
+    (3) code -> . expression
+    (4) code -> . CARET expression PERIOD
+    (5) code -> . CARET expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    PIPE            shift and go to state 43
+    RBRAC           shift and go to state 44
+    CARET           shift and go to state 3
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    code                           shift and go to state 45
+    expression                     shift and go to state 2
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 27
+
+    (1) code -> expression PERIOD . code
+    (2) code -> expression PERIOD .
+    (1) code -> . expression PERIOD code
+    (2) code -> . expression PERIOD
+    (3) code -> . expression
+    (4) code -> . CARET expression PERIOD
+    (5) code -> . CARET expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    $end            reduce using rule 2 (code -> expression PERIOD .)
+    RBRAC           reduce using rule 2 (code -> expression PERIOD .)
+    RPAREN          reduce using rule 2 (code -> expression PERIOD .)
+    CARET           shift and go to state 3
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 2
+    code                           shift and go to state 46
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 28
+
+    (11) unary-message -> expression IDENTIFIER .
+
+    PERIOD          reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    IDENTIFIER      reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    OPERATOR        reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    LARROW          reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    EQUAL           reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    SMALL_KEYWORD   reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    $end            reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    RBRAC           reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    RPAREN          reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    CAP_KEYWORD     reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    LCBRAC          reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    COLON           reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    PARENT_NAME     reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    PIPE            reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+    RCBRAC          reduce using rule 11 (unary-message -> expression IDENTIFIER .)
+
+
+state 29
+
+    (23) binary-message -> expression OPERATOR . expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 47
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 30
+
+    (24) binary-message -> expression LARROW . expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 48
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 31
+
+    (25) binary-message -> expression EQUAL . expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 49
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 32
+
+    (30) keyword-message -> expression SMALL_KEYWORD . expression cap-keyword-expression-list
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 50
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 33
+
+    (4) code -> CARET expression . PERIOD
+    (5) code -> CARET expression .
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+
+    PERIOD          shift and go to state 51
+    $end            reduce using rule 5 (code -> CARET expression .)
+    RBRAC           reduce using rule 5 (code -> CARET expression .)
+    RPAREN          reduce using rule 5 (code -> CARET expression .)
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+    LARROW          shift and go to state 30
+    EQUAL           shift and go to state 31
+    SMALL_KEYWORD   shift and go to state 32
+
+
+state 34
+
+    (8) expression -> LPAREN expression . RPAREN
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+
+    RPAREN          shift and go to state 52
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+    LARROW          shift and go to state 30
+    EQUAL           shift and go to state 31
+    SMALL_KEYWORD   shift and go to state 32
+
+
+state 35
+
+    (35) regular-object -> LPAREN RPAREN .
+
+    PERIOD          reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    IDENTIFIER      reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    OPERATOR        reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    LARROW          reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    EQUAL           reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    SMALL_KEYWORD   reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    $end            reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    RBRAC           reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    RPAREN          reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    CAP_KEYWORD     reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    LCBRAC          reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    COLON           reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    PARENT_NAME     reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    PIPE            reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+    RCBRAC          reduce using rule 35 (regular-object -> LPAREN RPAREN .)
+
+
+state 36
+
+    (36) regular-object -> LPAREN PIPE . object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> LPAREN PIPE . object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> LPAREN PIPE . slot-list PIPE RPAREN
+    (39) regular-object -> LPAREN PIPE . slot-list PIPE code RPAREN
+    (40) object-annotation -> . LCBRAC RCBRAC EQUAL string
+    (41) object-annotation -> . LCBRAC RCBRAC EQUAL string PERIOD
+    (46) slot-list -> . unannotated-slot-list slot-list
+    (47) slot-list -> .
+    (48) slot-list -> . annotated-slot-list slot-list
+    (50) unannotated-slot-list -> . slot PERIOD unannotated-slot-list
+    (51) unannotated-slot-list -> . slot
+    (52) unannotated-slot-list -> . slot PERIOD
+    (49) annotated-slot-list -> . LCBRAC string slot-list RCBRAC
+    (53) slot -> . data-slot
+    (54) slot -> . binary-slot
+    (55) slot -> . keyword-slot
+    (56) slot -> . argument-slot
+    (57) data-slot -> . slot-name
+    (58) data-slot -> . slot-name LARROW expression
+    (59) data-slot -> . slot-name EQUAL expression
+    (60) binary-slot -> . OPERATOR EQUAL regular-object
+    (61) binary-slot -> . LARROW EQUAL regular-object
+    (62) binary-slot -> . EQUAL EQUAL regular-object
+    (63) binary-slot -> . OPERATOR IDENTIFIER EQUAL regular-object
+    (64) binary-slot -> . LARROW IDENTIFIER EQUAL regular-object
+    (65) binary-slot -> . EQUAL IDENTIFIER EQUAL regular-object
+    (66) keyword-slot -> . SMALL_KEYWORD cap-keyword-list EQUAL regular-object
+    (67) keyword-slot -> . SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object
+    (72) argument-slot -> . COLON IDENTIFIER
+    (73) slot-name -> . IDENTIFIER
+    (74) slot-name -> . PARENT_NAME
+
+    LCBRAC          shift and go to state 55
+    PIPE            reduce using rule 47 (slot-list -> .)
+    OPERATOR        shift and go to state 66
+    LARROW          shift and go to state 65
+    EQUAL           shift and go to state 56
+    SMALL_KEYWORD   shift and go to state 68
+    COLON           shift and go to state 69
+    IDENTIFIER      shift and go to state 67
+    PARENT_NAME     shift and go to state 70
+
+    object-annotation              shift and go to state 53
+    slot-list                      shift and go to state 54
+    unannotated-slot-list          shift and go to state 57
+    annotated-slot-list            shift and go to state 58
+    slot                           shift and go to state 59
+    data-slot                      shift and go to state 60
+    binary-slot                    shift and go to state 61
+    keyword-slot                   shift and go to state 62
+    argument-slot                  shift and go to state 63
+    slot-name                      shift and go to state 64
+
+state 37
+
+    (26) binary-message -> OPERATOR expression .
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+
+    PERIOD          reduce using rule 26 (binary-message -> OPERATOR expression .)
+    OPERATOR        reduce using rule 26 (binary-message -> OPERATOR expression .)
+    LARROW          reduce using rule 26 (binary-message -> OPERATOR expression .)
+    EQUAL           reduce using rule 26 (binary-message -> OPERATOR expression .)
+    SMALL_KEYWORD   reduce using rule 26 (binary-message -> OPERATOR expression .)
+    $end            reduce using rule 26 (binary-message -> OPERATOR expression .)
+    RBRAC           reduce using rule 26 (binary-message -> OPERATOR expression .)
+    RPAREN          reduce using rule 26 (binary-message -> OPERATOR expression .)
+    CAP_KEYWORD     reduce using rule 26 (binary-message -> OPERATOR expression .)
+    LCBRAC          reduce using rule 26 (binary-message -> OPERATOR expression .)
+    COLON           reduce using rule 26 (binary-message -> OPERATOR expression .)
+    PARENT_NAME     reduce using rule 26 (binary-message -> OPERATOR expression .)
+    PIPE            reduce using rule 26 (binary-message -> OPERATOR expression .)
+    RCBRAC          reduce using rule 26 (binary-message -> OPERATOR expression .)
+    IDENTIFIER      shift and go to state 28
+
+  ! IDENTIFIER      [ reduce using rule 26 (binary-message -> OPERATOR expression .) ]
+  ! OPERATOR        [ shift and go to state 29 ]
+  ! LARROW          [ shift and go to state 30 ]
+  ! EQUAL           [ shift and go to state 31 ]
+  ! SMALL_KEYWORD   [ shift and go to state 32 ]
+
+
+state 38
+
+    (27) binary-message -> LARROW expression .
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+
+    PERIOD          reduce using rule 27 (binary-message -> LARROW expression .)
+    LARROW          reduce using rule 27 (binary-message -> LARROW expression .)
+    EQUAL           reduce using rule 27 (binary-message -> LARROW expression .)
+    SMALL_KEYWORD   reduce using rule 27 (binary-message -> LARROW expression .)
+    $end            reduce using rule 27 (binary-message -> LARROW expression .)
+    RBRAC           reduce using rule 27 (binary-message -> LARROW expression .)
+    RPAREN          reduce using rule 27 (binary-message -> LARROW expression .)
+    CAP_KEYWORD     reduce using rule 27 (binary-message -> LARROW expression .)
+    LCBRAC          reduce using rule 27 (binary-message -> LARROW expression .)
+    COLON           reduce using rule 27 (binary-message -> LARROW expression .)
+    PARENT_NAME     reduce using rule 27 (binary-message -> LARROW expression .)
+    PIPE            reduce using rule 27 (binary-message -> LARROW expression .)
+    RCBRAC          reduce using rule 27 (binary-message -> LARROW expression .)
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+
+  ! IDENTIFIER      [ reduce using rule 27 (binary-message -> LARROW expression .) ]
+  ! OPERATOR        [ reduce using rule 27 (binary-message -> LARROW expression .) ]
+  ! LARROW          [ shift and go to state 30 ]
+  ! EQUAL           [ shift and go to state 31 ]
+  ! SMALL_KEYWORD   [ shift and go to state 32 ]
+
+
+state 39
+
+    (28) binary-message -> EQUAL expression .
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+
+    PERIOD          reduce using rule 28 (binary-message -> EQUAL expression .)
+    LARROW          reduce using rule 28 (binary-message -> EQUAL expression .)
+    EQUAL           reduce using rule 28 (binary-message -> EQUAL expression .)
+    SMALL_KEYWORD   reduce using rule 28 (binary-message -> EQUAL expression .)
+    $end            reduce using rule 28 (binary-message -> EQUAL expression .)
+    RBRAC           reduce using rule 28 (binary-message -> EQUAL expression .)
+    RPAREN          reduce using rule 28 (binary-message -> EQUAL expression .)
+    CAP_KEYWORD     reduce using rule 28 (binary-message -> EQUAL expression .)
+    LCBRAC          reduce using rule 28 (binary-message -> EQUAL expression .)
+    COLON           reduce using rule 28 (binary-message -> EQUAL expression .)
+    PARENT_NAME     reduce using rule 28 (binary-message -> EQUAL expression .)
+    PIPE            reduce using rule 28 (binary-message -> EQUAL expression .)
+    RCBRAC          reduce using rule 28 (binary-message -> EQUAL expression .)
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+
+  ! IDENTIFIER      [ reduce using rule 28 (binary-message -> EQUAL expression .) ]
+  ! OPERATOR        [ reduce using rule 28 (binary-message -> EQUAL expression .) ]
+  ! LARROW          [ shift and go to state 30 ]
+  ! EQUAL           [ shift and go to state 31 ]
+  ! SMALL_KEYWORD   [ shift and go to state 32 ]
+
+
+state 40
+
+    (29) binary-message -> RESEND_BINARY expression .
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+
+    PERIOD          reduce using rule 29 (binary-message -> RESEND_BINARY expression .)
+    $end            reduce using rule 29 (binary-message -> RESEND_BINARY expression .)
+    RBRAC           reduce using rule 29 (binary-message -> RESEND_BINARY expression .)
+    RPAREN          reduce using rule 29 (binary-message -> RESEND_BINARY expression .)
+    CAP_KEYWORD     reduce using rule 29 (binary-message -> RESEND_BINARY expression .)
+    LCBRAC          reduce using rule 29 (binary-message -> RESEND_BINARY expression .)
+    COLON           reduce using rule 29 (binary-message -> RESEND_BINARY expression .)
+    PARENT_NAME     reduce using rule 29 (binary-message -> RESEND_BINARY expression .)
+    PIPE            reduce using rule 29 (binary-message -> RESEND_BINARY expression .)
+    RCBRAC          reduce using rule 29 (binary-message -> RESEND_BINARY expression .)
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+    LARROW          shift and go to state 30
+    EQUAL           shift and go to state 31
+    SMALL_KEYWORD   shift and go to state 32
+
+  ! IDENTIFIER      [ reduce using rule 29 (binary-message -> RESEND_BINARY expression .) ]
+  ! OPERATOR        [ reduce using rule 29 (binary-message -> RESEND_BINARY expression .) ]
+  ! LARROW          [ reduce using rule 29 (binary-message -> RESEND_BINARY expression .) ]
+  ! EQUAL           [ reduce using rule 29 (binary-message -> RESEND_BINARY expression .) ]
+  ! SMALL_KEYWORD   [ reduce using rule 29 (binary-message -> RESEND_BINARY expression .) ]
+
+
+state 41
+
+    (31) keyword-message -> SMALL_KEYWORD expression . cap-keyword-expression-list
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+    (33) cap-keyword-expression-list -> . CAP_KEYWORD expression cap-keyword-expression-list
+    (34) cap-keyword-expression-list -> .
+
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+    LARROW          shift and go to state 30
+    EQUAL           shift and go to state 31
+    SMALL_KEYWORD   shift and go to state 32
+    CAP_KEYWORD     shift and go to state 72
+    PERIOD          reduce using rule 34 (cap-keyword-expression-list -> .)
+    $end            reduce using rule 34 (cap-keyword-expression-list -> .)
+    RBRAC           reduce using rule 34 (cap-keyword-expression-list -> .)
+    RPAREN          reduce using rule 34 (cap-keyword-expression-list -> .)
+    LCBRAC          reduce using rule 34 (cap-keyword-expression-list -> .)
+    COLON           reduce using rule 34 (cap-keyword-expression-list -> .)
+    PARENT_NAME     reduce using rule 34 (cap-keyword-expression-list -> .)
+    PIPE            reduce using rule 34 (cap-keyword-expression-list -> .)
+    RCBRAC          reduce using rule 34 (cap-keyword-expression-list -> .)
+
+  ! IDENTIFIER      [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! OPERATOR        [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! LARROW          [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! EQUAL           [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! SMALL_KEYWORD   [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! CAP_KEYWORD     [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+
+    cap-keyword-expression-list    shift and go to state 71
+
+state 42
+
+    (32) keyword-message -> RESEND_KEYWORD expression . cap-keyword-expression-list
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+    (33) cap-keyword-expression-list -> . CAP_KEYWORD expression cap-keyword-expression-list
+    (34) cap-keyword-expression-list -> .
+
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+    LARROW          shift and go to state 30
+    EQUAL           shift and go to state 31
+    SMALL_KEYWORD   shift and go to state 32
+    CAP_KEYWORD     shift and go to state 72
+    PERIOD          reduce using rule 34 (cap-keyword-expression-list -> .)
+    $end            reduce using rule 34 (cap-keyword-expression-list -> .)
+    RBRAC           reduce using rule 34 (cap-keyword-expression-list -> .)
+    RPAREN          reduce using rule 34 (cap-keyword-expression-list -> .)
+    LCBRAC          reduce using rule 34 (cap-keyword-expression-list -> .)
+    COLON           reduce using rule 34 (cap-keyword-expression-list -> .)
+    PARENT_NAME     reduce using rule 34 (cap-keyword-expression-list -> .)
+    PIPE            reduce using rule 34 (cap-keyword-expression-list -> .)
+    RCBRAC          reduce using rule 34 (cap-keyword-expression-list -> .)
+
+  ! IDENTIFIER      [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! OPERATOR        [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! LARROW          [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! EQUAL           [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! SMALL_KEYWORD   [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! CAP_KEYWORD     [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+
+    cap-keyword-expression-list    shift and go to state 73
+
+state 43
+
+    (42) block -> LBRAC PIPE . slot-list PIPE RBRAC
+    (43) block -> LBRAC PIPE . slot-list PIPE code RBRAC
+    (46) slot-list -> . unannotated-slot-list slot-list
+    (47) slot-list -> .
+    (48) slot-list -> . annotated-slot-list slot-list
+    (50) unannotated-slot-list -> . slot PERIOD unannotated-slot-list
+    (51) unannotated-slot-list -> . slot
+    (52) unannotated-slot-list -> . slot PERIOD
+    (49) annotated-slot-list -> . LCBRAC string slot-list RCBRAC
+    (53) slot -> . data-slot
+    (54) slot -> . binary-slot
+    (55) slot -> . keyword-slot
+    (56) slot -> . argument-slot
+    (57) data-slot -> . slot-name
+    (58) data-slot -> . slot-name LARROW expression
+    (59) data-slot -> . slot-name EQUAL expression
+    (60) binary-slot -> . OPERATOR EQUAL regular-object
+    (61) binary-slot -> . LARROW EQUAL regular-object
+    (62) binary-slot -> . EQUAL EQUAL regular-object
+    (63) binary-slot -> . OPERATOR IDENTIFIER EQUAL regular-object
+    (64) binary-slot -> . LARROW IDENTIFIER EQUAL regular-object
+    (65) binary-slot -> . EQUAL IDENTIFIER EQUAL regular-object
+    (66) keyword-slot -> . SMALL_KEYWORD cap-keyword-list EQUAL regular-object
+    (67) keyword-slot -> . SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object
+    (72) argument-slot -> . COLON IDENTIFIER
+    (73) slot-name -> . IDENTIFIER
+    (74) slot-name -> . PARENT_NAME
+
+    PIPE            reduce using rule 47 (slot-list -> .)
+    LCBRAC          shift and go to state 75
+    OPERATOR        shift and go to state 66
+    LARROW          shift and go to state 65
+    EQUAL           shift and go to state 56
+    SMALL_KEYWORD   shift and go to state 68
+    COLON           shift and go to state 69
+    IDENTIFIER      shift and go to state 67
+    PARENT_NAME     shift and go to state 70
+
+    slot-list                      shift and go to state 74
+    unannotated-slot-list          shift and go to state 57
+    annotated-slot-list            shift and go to state 58
+    slot                           shift and go to state 59
+    data-slot                      shift and go to state 60
+    binary-slot                    shift and go to state 61
+    keyword-slot                   shift and go to state 62
+    argument-slot                  shift and go to state 63
+    slot-name                      shift and go to state 64
+
+state 44
+
+    (45) block -> LBRAC RBRAC .
+
+    PERIOD          reduce using rule 45 (block -> LBRAC RBRAC .)
+    IDENTIFIER      reduce using rule 45 (block -> LBRAC RBRAC .)
+    OPERATOR        reduce using rule 45 (block -> LBRAC RBRAC .)
+    LARROW          reduce using rule 45 (block -> LBRAC RBRAC .)
+    EQUAL           reduce using rule 45 (block -> LBRAC RBRAC .)
+    SMALL_KEYWORD   reduce using rule 45 (block -> LBRAC RBRAC .)
+    $end            reduce using rule 45 (block -> LBRAC RBRAC .)
+    RBRAC           reduce using rule 45 (block -> LBRAC RBRAC .)
+    RPAREN          reduce using rule 45 (block -> LBRAC RBRAC .)
+    CAP_KEYWORD     reduce using rule 45 (block -> LBRAC RBRAC .)
+    LCBRAC          reduce using rule 45 (block -> LBRAC RBRAC .)
+    COLON           reduce using rule 45 (block -> LBRAC RBRAC .)
+    PARENT_NAME     reduce using rule 45 (block -> LBRAC RBRAC .)
+    PIPE            reduce using rule 45 (block -> LBRAC RBRAC .)
+    RCBRAC          reduce using rule 45 (block -> LBRAC RBRAC .)
+
+
+state 45
+
+    (44) block -> LBRAC code . RBRAC
+
+    RBRAC           shift and go to state 76
+
+
+state 46
+
+    (1) code -> expression PERIOD code .
+
+    $end            reduce using rule 1 (code -> expression PERIOD code .)
+    RBRAC           reduce using rule 1 (code -> expression PERIOD code .)
+    RPAREN          reduce using rule 1 (code -> expression PERIOD code .)
+
+
+state 47
+
+    (23) binary-message -> expression OPERATOR expression .
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+
+    PERIOD          reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    OPERATOR        reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    LARROW          reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    EQUAL           reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    SMALL_KEYWORD   reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    $end            reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    RBRAC           reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    RPAREN          reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    CAP_KEYWORD     reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    LCBRAC          reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    COLON           reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    PARENT_NAME     reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    PIPE            reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    RCBRAC          reduce using rule 23 (binary-message -> expression OPERATOR expression .)
+    IDENTIFIER      shift and go to state 28
+
+  ! IDENTIFIER      [ reduce using rule 23 (binary-message -> expression OPERATOR expression .) ]
+  ! OPERATOR        [ shift and go to state 29 ]
+  ! LARROW          [ shift and go to state 30 ]
+  ! EQUAL           [ shift and go to state 31 ]
+  ! SMALL_KEYWORD   [ shift and go to state 32 ]
+
+
+state 48
+
+    (24) binary-message -> expression LARROW expression .
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+
+    PERIOD          reduce using rule 24 (binary-message -> expression LARROW expression .)
+    LARROW          reduce using rule 24 (binary-message -> expression LARROW expression .)
+    EQUAL           reduce using rule 24 (binary-message -> expression LARROW expression .)
+    SMALL_KEYWORD   reduce using rule 24 (binary-message -> expression LARROW expression .)
+    $end            reduce using rule 24 (binary-message -> expression LARROW expression .)
+    RBRAC           reduce using rule 24 (binary-message -> expression LARROW expression .)
+    RPAREN          reduce using rule 24 (binary-message -> expression LARROW expression .)
+    CAP_KEYWORD     reduce using rule 24 (binary-message -> expression LARROW expression .)
+    LCBRAC          reduce using rule 24 (binary-message -> expression LARROW expression .)
+    COLON           reduce using rule 24 (binary-message -> expression LARROW expression .)
+    PARENT_NAME     reduce using rule 24 (binary-message -> expression LARROW expression .)
+    PIPE            reduce using rule 24 (binary-message -> expression LARROW expression .)
+    RCBRAC          reduce using rule 24 (binary-message -> expression LARROW expression .)
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+
+  ! IDENTIFIER      [ reduce using rule 24 (binary-message -> expression LARROW expression .) ]
+  ! OPERATOR        [ reduce using rule 24 (binary-message -> expression LARROW expression .) ]
+  ! LARROW          [ shift and go to state 30 ]
+  ! EQUAL           [ shift and go to state 31 ]
+  ! SMALL_KEYWORD   [ shift and go to state 32 ]
+
+
+state 49
+
+    (25) binary-message -> expression EQUAL expression .
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+
+    PERIOD          reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    LARROW          reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    EQUAL           reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    SMALL_KEYWORD   reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    $end            reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    RBRAC           reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    RPAREN          reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    CAP_KEYWORD     reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    LCBRAC          reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    COLON           reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    PARENT_NAME     reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    PIPE            reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    RCBRAC          reduce using rule 25 (binary-message -> expression EQUAL expression .)
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+
+  ! IDENTIFIER      [ reduce using rule 25 (binary-message -> expression EQUAL expression .) ]
+  ! OPERATOR        [ reduce using rule 25 (binary-message -> expression EQUAL expression .) ]
+  ! LARROW          [ shift and go to state 30 ]
+  ! EQUAL           [ shift and go to state 31 ]
+  ! SMALL_KEYWORD   [ shift and go to state 32 ]
+
+
+state 50
+
+    (30) keyword-message -> expression SMALL_KEYWORD expression . cap-keyword-expression-list
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+    (33) cap-keyword-expression-list -> . CAP_KEYWORD expression cap-keyword-expression-list
+    (34) cap-keyword-expression-list -> .
+
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+    LARROW          shift and go to state 30
+    EQUAL           shift and go to state 31
+    SMALL_KEYWORD   shift and go to state 32
+    CAP_KEYWORD     shift and go to state 72
+    PERIOD          reduce using rule 34 (cap-keyword-expression-list -> .)
+    $end            reduce using rule 34 (cap-keyword-expression-list -> .)
+    RBRAC           reduce using rule 34 (cap-keyword-expression-list -> .)
+    RPAREN          reduce using rule 34 (cap-keyword-expression-list -> .)
+    LCBRAC          reduce using rule 34 (cap-keyword-expression-list -> .)
+    COLON           reduce using rule 34 (cap-keyword-expression-list -> .)
+    PARENT_NAME     reduce using rule 34 (cap-keyword-expression-list -> .)
+    PIPE            reduce using rule 34 (cap-keyword-expression-list -> .)
+    RCBRAC          reduce using rule 34 (cap-keyword-expression-list -> .)
+
+  ! IDENTIFIER      [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! OPERATOR        [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! LARROW          [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! EQUAL           [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! SMALL_KEYWORD   [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! CAP_KEYWORD     [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+
+    cap-keyword-expression-list    shift and go to state 77
+
+state 51
+
+    (4) code -> CARET expression PERIOD .
+
+    $end            reduce using rule 4 (code -> CARET expression PERIOD .)
+    RBRAC           reduce using rule 4 (code -> CARET expression PERIOD .)
+    RPAREN          reduce using rule 4 (code -> CARET expression PERIOD .)
+
+
+state 52
+
+    (8) expression -> LPAREN expression RPAREN .
+
+    PERIOD          reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    IDENTIFIER      reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    OPERATOR        reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    LARROW          reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    EQUAL           reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    SMALL_KEYWORD   reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    $end            reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    RBRAC           reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    RPAREN          reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    CAP_KEYWORD     reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    LCBRAC          reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    COLON           reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    PARENT_NAME     reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    PIPE            reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+    RCBRAC          reduce using rule 8 (expression -> LPAREN expression RPAREN .)
+
+
+state 53
+
+    (36) regular-object -> LPAREN PIPE object-annotation . slot-list PIPE RPAREN
+    (37) regular-object -> LPAREN PIPE object-annotation . slot-list PIPE code RPAREN
+    (46) slot-list -> . unannotated-slot-list slot-list
+    (47) slot-list -> .
+    (48) slot-list -> . annotated-slot-list slot-list
+    (50) unannotated-slot-list -> . slot PERIOD unannotated-slot-list
+    (51) unannotated-slot-list -> . slot
+    (52) unannotated-slot-list -> . slot PERIOD
+    (49) annotated-slot-list -> . LCBRAC string slot-list RCBRAC
+    (53) slot -> . data-slot
+    (54) slot -> . binary-slot
+    (55) slot -> . keyword-slot
+    (56) slot -> . argument-slot
+    (57) data-slot -> . slot-name
+    (58) data-slot -> . slot-name LARROW expression
+    (59) data-slot -> . slot-name EQUAL expression
+    (60) binary-slot -> . OPERATOR EQUAL regular-object
+    (61) binary-slot -> . LARROW EQUAL regular-object
+    (62) binary-slot -> . EQUAL EQUAL regular-object
+    (63) binary-slot -> . OPERATOR IDENTIFIER EQUAL regular-object
+    (64) binary-slot -> . LARROW IDENTIFIER EQUAL regular-object
+    (65) binary-slot -> . EQUAL IDENTIFIER EQUAL regular-object
+    (66) keyword-slot -> . SMALL_KEYWORD cap-keyword-list EQUAL regular-object
+    (67) keyword-slot -> . SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object
+    (72) argument-slot -> . COLON IDENTIFIER
+    (73) slot-name -> . IDENTIFIER
+    (74) slot-name -> . PARENT_NAME
+
+    PIPE            reduce using rule 47 (slot-list -> .)
+    LCBRAC          shift and go to state 75
+    OPERATOR        shift and go to state 66
+    LARROW          shift and go to state 65
+    EQUAL           shift and go to state 56
+    SMALL_KEYWORD   shift and go to state 68
+    COLON           shift and go to state 69
+    IDENTIFIER      shift and go to state 67
+    PARENT_NAME     shift and go to state 70
+
+    slot-list                      shift and go to state 78
+    unannotated-slot-list          shift and go to state 57
+    annotated-slot-list            shift and go to state 58
+    slot                           shift and go to state 59
+    data-slot                      shift and go to state 60
+    binary-slot                    shift and go to state 61
+    keyword-slot                   shift and go to state 62
+    argument-slot                  shift and go to state 63
+    slot-name                      shift and go to state 64
+
+state 54
+
+    (38) regular-object -> LPAREN PIPE slot-list . PIPE RPAREN
+    (39) regular-object -> LPAREN PIPE slot-list . PIPE code RPAREN
+
+    PIPE            shift and go to state 79
+
+
+state 55
+
+    (40) object-annotation -> LCBRAC . RCBRAC EQUAL string
+    (41) object-annotation -> LCBRAC . RCBRAC EQUAL string PERIOD
+    (49) annotated-slot-list -> LCBRAC . string slot-list RCBRAC
+    (22) string -> . STRING
+
+    RCBRAC          shift and go to state 80
+    STRING          shift and go to state 25
+
+    string                         shift and go to state 81
+
+state 56
+
+    (62) binary-slot -> EQUAL . EQUAL regular-object
+    (65) binary-slot -> EQUAL . IDENTIFIER EQUAL regular-object
+
+    EQUAL           shift and go to state 82
+    IDENTIFIER      shift and go to state 83
+
+
+state 57
+
+    (46) slot-list -> unannotated-slot-list . slot-list
+    (46) slot-list -> . unannotated-slot-list slot-list
+    (47) slot-list -> .
+    (48) slot-list -> . annotated-slot-list slot-list
+    (50) unannotated-slot-list -> . slot PERIOD unannotated-slot-list
+    (51) unannotated-slot-list -> . slot
+    (52) unannotated-slot-list -> . slot PERIOD
+    (49) annotated-slot-list -> . LCBRAC string slot-list RCBRAC
+    (53) slot -> . data-slot
+    (54) slot -> . binary-slot
+    (55) slot -> . keyword-slot
+    (56) slot -> . argument-slot
+    (57) data-slot -> . slot-name
+    (58) data-slot -> . slot-name LARROW expression
+    (59) data-slot -> . slot-name EQUAL expression
+    (60) binary-slot -> . OPERATOR EQUAL regular-object
+    (61) binary-slot -> . LARROW EQUAL regular-object
+    (62) binary-slot -> . EQUAL EQUAL regular-object
+    (63) binary-slot -> . OPERATOR IDENTIFIER EQUAL regular-object
+    (64) binary-slot -> . LARROW IDENTIFIER EQUAL regular-object
+    (65) binary-slot -> . EQUAL IDENTIFIER EQUAL regular-object
+    (66) keyword-slot -> . SMALL_KEYWORD cap-keyword-list EQUAL regular-object
+    (67) keyword-slot -> . SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object
+    (72) argument-slot -> . COLON IDENTIFIER
+    (73) slot-name -> . IDENTIFIER
+    (74) slot-name -> . PARENT_NAME
+
+    PIPE            reduce using rule 47 (slot-list -> .)
+    RCBRAC          reduce using rule 47 (slot-list -> .)
+    LCBRAC          shift and go to state 75
+    OPERATOR        shift and go to state 66
+    LARROW          shift and go to state 65
+    EQUAL           shift and go to state 56
+    SMALL_KEYWORD   shift and go to state 68
+    COLON           shift and go to state 69
+    IDENTIFIER      shift and go to state 67
+    PARENT_NAME     shift and go to state 70
+
+    unannotated-slot-list          shift and go to state 57
+    slot-list                      shift and go to state 84
+    annotated-slot-list            shift and go to state 58
+    slot                           shift and go to state 59
+    data-slot                      shift and go to state 60
+    binary-slot                    shift and go to state 61
+    keyword-slot                   shift and go to state 62
+    argument-slot                  shift and go to state 63
+    slot-name                      shift and go to state 64
+
+state 58
+
+    (48) slot-list -> annotated-slot-list . slot-list
+    (46) slot-list -> . unannotated-slot-list slot-list
+    (47) slot-list -> .
+    (48) slot-list -> . annotated-slot-list slot-list
+    (50) unannotated-slot-list -> . slot PERIOD unannotated-slot-list
+    (51) unannotated-slot-list -> . slot
+    (52) unannotated-slot-list -> . slot PERIOD
+    (49) annotated-slot-list -> . LCBRAC string slot-list RCBRAC
+    (53) slot -> . data-slot
+    (54) slot -> . binary-slot
+    (55) slot -> . keyword-slot
+    (56) slot -> . argument-slot
+    (57) data-slot -> . slot-name
+    (58) data-slot -> . slot-name LARROW expression
+    (59) data-slot -> . slot-name EQUAL expression
+    (60) binary-slot -> . OPERATOR EQUAL regular-object
+    (61) binary-slot -> . LARROW EQUAL regular-object
+    (62) binary-slot -> . EQUAL EQUAL regular-object
+    (63) binary-slot -> . OPERATOR IDENTIFIER EQUAL regular-object
+    (64) binary-slot -> . LARROW IDENTIFIER EQUAL regular-object
+    (65) binary-slot -> . EQUAL IDENTIFIER EQUAL regular-object
+    (66) keyword-slot -> . SMALL_KEYWORD cap-keyword-list EQUAL regular-object
+    (67) keyword-slot -> . SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object
+    (72) argument-slot -> . COLON IDENTIFIER
+    (73) slot-name -> . IDENTIFIER
+    (74) slot-name -> . PARENT_NAME
+
+    PIPE            reduce using rule 47 (slot-list -> .)
+    RCBRAC          reduce using rule 47 (slot-list -> .)
+    LCBRAC          shift and go to state 75
+    OPERATOR        shift and go to state 66
+    LARROW          shift and go to state 65
+    EQUAL           shift and go to state 56
+    SMALL_KEYWORD   shift and go to state 68
+    COLON           shift and go to state 69
+    IDENTIFIER      shift and go to state 67
+    PARENT_NAME     shift and go to state 70
+
+    annotated-slot-list            shift and go to state 58
+    slot-list                      shift and go to state 85
+    unannotated-slot-list          shift and go to state 57
+    slot                           shift and go to state 59
+    data-slot                      shift and go to state 60
+    binary-slot                    shift and go to state 61
+    keyword-slot                   shift and go to state 62
+    argument-slot                  shift and go to state 63
+    slot-name                      shift and go to state 64
+
+state 59
+
+    (50) unannotated-slot-list -> slot . PERIOD unannotated-slot-list
+    (51) unannotated-slot-list -> slot .
+    (52) unannotated-slot-list -> slot . PERIOD
+
+    PERIOD          shift and go to state 86
+    LCBRAC          reduce using rule 51 (unannotated-slot-list -> slot .)
+    OPERATOR        reduce using rule 51 (unannotated-slot-list -> slot .)
+    LARROW          reduce using rule 51 (unannotated-slot-list -> slot .)
+    EQUAL           reduce using rule 51 (unannotated-slot-list -> slot .)
+    SMALL_KEYWORD   reduce using rule 51 (unannotated-slot-list -> slot .)
+    COLON           reduce using rule 51 (unannotated-slot-list -> slot .)
+    IDENTIFIER      reduce using rule 51 (unannotated-slot-list -> slot .)
+    PARENT_NAME     reduce using rule 51 (unannotated-slot-list -> slot .)
+    PIPE            reduce using rule 51 (unannotated-slot-list -> slot .)
+    RCBRAC          reduce using rule 51 (unannotated-slot-list -> slot .)
+
+
+state 60
+
+    (53) slot -> data-slot .
+
+    PERIOD          reduce using rule 53 (slot -> data-slot .)
+    LCBRAC          reduce using rule 53 (slot -> data-slot .)
+    OPERATOR        reduce using rule 53 (slot -> data-slot .)
+    LARROW          reduce using rule 53 (slot -> data-slot .)
+    EQUAL           reduce using rule 53 (slot -> data-slot .)
+    SMALL_KEYWORD   reduce using rule 53 (slot -> data-slot .)
+    COLON           reduce using rule 53 (slot -> data-slot .)
+    IDENTIFIER      reduce using rule 53 (slot -> data-slot .)
+    PARENT_NAME     reduce using rule 53 (slot -> data-slot .)
+    PIPE            reduce using rule 53 (slot -> data-slot .)
+    RCBRAC          reduce using rule 53 (slot -> data-slot .)
+
+
+state 61
+
+    (54) slot -> binary-slot .
+
+    PERIOD          reduce using rule 54 (slot -> binary-slot .)
+    LCBRAC          reduce using rule 54 (slot -> binary-slot .)
+    OPERATOR        reduce using rule 54 (slot -> binary-slot .)
+    LARROW          reduce using rule 54 (slot -> binary-slot .)
+    EQUAL           reduce using rule 54 (slot -> binary-slot .)
+    SMALL_KEYWORD   reduce using rule 54 (slot -> binary-slot .)
+    COLON           reduce using rule 54 (slot -> binary-slot .)
+    IDENTIFIER      reduce using rule 54 (slot -> binary-slot .)
+    PARENT_NAME     reduce using rule 54 (slot -> binary-slot .)
+    PIPE            reduce using rule 54 (slot -> binary-slot .)
+    RCBRAC          reduce using rule 54 (slot -> binary-slot .)
+
+
+state 62
+
+    (55) slot -> keyword-slot .
+
+    PERIOD          reduce using rule 55 (slot -> keyword-slot .)
+    LCBRAC          reduce using rule 55 (slot -> keyword-slot .)
+    OPERATOR        reduce using rule 55 (slot -> keyword-slot .)
+    LARROW          reduce using rule 55 (slot -> keyword-slot .)
+    EQUAL           reduce using rule 55 (slot -> keyword-slot .)
+    SMALL_KEYWORD   reduce using rule 55 (slot -> keyword-slot .)
+    COLON           reduce using rule 55 (slot -> keyword-slot .)
+    IDENTIFIER      reduce using rule 55 (slot -> keyword-slot .)
+    PARENT_NAME     reduce using rule 55 (slot -> keyword-slot .)
+    PIPE            reduce using rule 55 (slot -> keyword-slot .)
+    RCBRAC          reduce using rule 55 (slot -> keyword-slot .)
+
+
+state 63
+
+    (56) slot -> argument-slot .
+
+    PERIOD          reduce using rule 56 (slot -> argument-slot .)
+    LCBRAC          reduce using rule 56 (slot -> argument-slot .)
+    OPERATOR        reduce using rule 56 (slot -> argument-slot .)
+    LARROW          reduce using rule 56 (slot -> argument-slot .)
+    EQUAL           reduce using rule 56 (slot -> argument-slot .)
+    SMALL_KEYWORD   reduce using rule 56 (slot -> argument-slot .)
+    COLON           reduce using rule 56 (slot -> argument-slot .)
+    IDENTIFIER      reduce using rule 56 (slot -> argument-slot .)
+    PARENT_NAME     reduce using rule 56 (slot -> argument-slot .)
+    PIPE            reduce using rule 56 (slot -> argument-slot .)
+    RCBRAC          reduce using rule 56 (slot -> argument-slot .)
+
+
+state 64
+
+    (57) data-slot -> slot-name .
+    (58) data-slot -> slot-name . LARROW expression
+    (59) data-slot -> slot-name . EQUAL expression
+
+    PERIOD          reduce using rule 57 (data-slot -> slot-name .)
+    LCBRAC          reduce using rule 57 (data-slot -> slot-name .)
+    OPERATOR        reduce using rule 57 (data-slot -> slot-name .)
+    SMALL_KEYWORD   reduce using rule 57 (data-slot -> slot-name .)
+    COLON           reduce using rule 57 (data-slot -> slot-name .)
+    IDENTIFIER      reduce using rule 57 (data-slot -> slot-name .)
+    PARENT_NAME     reduce using rule 57 (data-slot -> slot-name .)
+    PIPE            reduce using rule 57 (data-slot -> slot-name .)
+    RCBRAC          reduce using rule 57 (data-slot -> slot-name .)
+    LARROW          shift and go to state 87
+    EQUAL           shift and go to state 88
+
+  ! LARROW          [ reduce using rule 57 (data-slot -> slot-name .) ]
+  ! EQUAL           [ reduce using rule 57 (data-slot -> slot-name .) ]
+
+
+state 65
+
+    (61) binary-slot -> LARROW . EQUAL regular-object
+    (64) binary-slot -> LARROW . IDENTIFIER EQUAL regular-object
+
+    EQUAL           shift and go to state 89
+    IDENTIFIER      shift and go to state 90
+
+
+state 66
+
+    (60) binary-slot -> OPERATOR . EQUAL regular-object
+    (63) binary-slot -> OPERATOR . IDENTIFIER EQUAL regular-object
+
+    EQUAL           shift and go to state 91
+    IDENTIFIER      shift and go to state 92
+
+
+state 67
+
+    (73) slot-name -> IDENTIFIER .
+
+    LARROW          reduce using rule 73 (slot-name -> IDENTIFIER .)
+    EQUAL           reduce using rule 73 (slot-name -> IDENTIFIER .)
+    PERIOD          reduce using rule 73 (slot-name -> IDENTIFIER .)
+    LCBRAC          reduce using rule 73 (slot-name -> IDENTIFIER .)
+    OPERATOR        reduce using rule 73 (slot-name -> IDENTIFIER .)
+    SMALL_KEYWORD   reduce using rule 73 (slot-name -> IDENTIFIER .)
+    COLON           reduce using rule 73 (slot-name -> IDENTIFIER .)
+    IDENTIFIER      reduce using rule 73 (slot-name -> IDENTIFIER .)
+    PARENT_NAME     reduce using rule 73 (slot-name -> IDENTIFIER .)
+    PIPE            reduce using rule 73 (slot-name -> IDENTIFIER .)
+    RCBRAC          reduce using rule 73 (slot-name -> IDENTIFIER .)
+
+
+state 68
+
+    (66) keyword-slot -> SMALL_KEYWORD . cap-keyword-list EQUAL regular-object
+    (67) keyword-slot -> SMALL_KEYWORD . IDENTIFIER cap-keyword-id-list EQUAL regular-object
+    (68) cap-keyword-list -> . CAP_KEYWORD cap-keyword-list
+    (69) cap-keyword-list -> .
+
+    IDENTIFIER      shift and go to state 94
+    CAP_KEYWORD     shift and go to state 95
+    EQUAL           reduce using rule 69 (cap-keyword-list -> .)
+
+    cap-keyword-list               shift and go to state 93
+
+state 69
+
+    (72) argument-slot -> COLON . IDENTIFIER
+
+    IDENTIFIER      shift and go to state 96
+
+
+state 70
+
+    (74) slot-name -> PARENT_NAME .
+
+    LARROW          reduce using rule 74 (slot-name -> PARENT_NAME .)
+    EQUAL           reduce using rule 74 (slot-name -> PARENT_NAME .)
+    PERIOD          reduce using rule 74 (slot-name -> PARENT_NAME .)
+    LCBRAC          reduce using rule 74 (slot-name -> PARENT_NAME .)
+    OPERATOR        reduce using rule 74 (slot-name -> PARENT_NAME .)
+    SMALL_KEYWORD   reduce using rule 74 (slot-name -> PARENT_NAME .)
+    COLON           reduce using rule 74 (slot-name -> PARENT_NAME .)
+    IDENTIFIER      reduce using rule 74 (slot-name -> PARENT_NAME .)
+    PARENT_NAME     reduce using rule 74 (slot-name -> PARENT_NAME .)
+    PIPE            reduce using rule 74 (slot-name -> PARENT_NAME .)
+    RCBRAC          reduce using rule 74 (slot-name -> PARENT_NAME .)
+
+
+state 71
+
+    (31) keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .
+
+    PERIOD          reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    IDENTIFIER      reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    OPERATOR        reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    LARROW          reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    EQUAL           reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    SMALL_KEYWORD   reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    $end            reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    RBRAC           reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    RPAREN          reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    CAP_KEYWORD     reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    LCBRAC          reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    COLON           reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    PARENT_NAME     reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    PIPE            reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+    RCBRAC          reduce using rule 31 (keyword-message -> SMALL_KEYWORD expression cap-keyword-expression-list .)
+
+
+state 72
+
+    (33) cap-keyword-expression-list -> CAP_KEYWORD . expression cap-keyword-expression-list
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 97
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 73
+
+    (32) keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .
+
+    PERIOD          reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    IDENTIFIER      reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    OPERATOR        reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    LARROW          reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    EQUAL           reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    SMALL_KEYWORD   reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    $end            reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    RBRAC           reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    RPAREN          reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    CAP_KEYWORD     reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    LCBRAC          reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    COLON           reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    PARENT_NAME     reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    PIPE            reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+    RCBRAC          reduce using rule 32 (keyword-message -> RESEND_KEYWORD expression cap-keyword-expression-list .)
+
+
+state 74
+
+    (42) block -> LBRAC PIPE slot-list . PIPE RBRAC
+    (43) block -> LBRAC PIPE slot-list . PIPE code RBRAC
+
+    PIPE            shift and go to state 98
+
+
+state 75
+
+    (49) annotated-slot-list -> LCBRAC . string slot-list RCBRAC
+    (22) string -> . STRING
+
+    STRING          shift and go to state 25
+
+    string                         shift and go to state 81
+
+state 76
+
+    (44) block -> LBRAC code RBRAC .
+
+    PERIOD          reduce using rule 44 (block -> LBRAC code RBRAC .)
+    IDENTIFIER      reduce using rule 44 (block -> LBRAC code RBRAC .)
+    OPERATOR        reduce using rule 44 (block -> LBRAC code RBRAC .)
+    LARROW          reduce using rule 44 (block -> LBRAC code RBRAC .)
+    EQUAL           reduce using rule 44 (block -> LBRAC code RBRAC .)
+    SMALL_KEYWORD   reduce using rule 44 (block -> LBRAC code RBRAC .)
+    $end            reduce using rule 44 (block -> LBRAC code RBRAC .)
+    RBRAC           reduce using rule 44 (block -> LBRAC code RBRAC .)
+    RPAREN          reduce using rule 44 (block -> LBRAC code RBRAC .)
+    CAP_KEYWORD     reduce using rule 44 (block -> LBRAC code RBRAC .)
+    LCBRAC          reduce using rule 44 (block -> LBRAC code RBRAC .)
+    COLON           reduce using rule 44 (block -> LBRAC code RBRAC .)
+    PARENT_NAME     reduce using rule 44 (block -> LBRAC code RBRAC .)
+    PIPE            reduce using rule 44 (block -> LBRAC code RBRAC .)
+    RCBRAC          reduce using rule 44 (block -> LBRAC code RBRAC .)
+
+
+state 77
+
+    (30) keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .
+
+    PERIOD          reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    IDENTIFIER      reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    OPERATOR        reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    LARROW          reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    EQUAL           reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    SMALL_KEYWORD   reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    $end            reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    RBRAC           reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    RPAREN          reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    CAP_KEYWORD     reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    LCBRAC          reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    COLON           reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    PARENT_NAME     reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    PIPE            reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+    RCBRAC          reduce using rule 30 (keyword-message -> expression SMALL_KEYWORD expression cap-keyword-expression-list .)
+
+
+state 78
+
+    (36) regular-object -> LPAREN PIPE object-annotation slot-list . PIPE RPAREN
+    (37) regular-object -> LPAREN PIPE object-annotation slot-list . PIPE code RPAREN
+
+    PIPE            shift and go to state 99
+
+
+state 79
+
+    (38) regular-object -> LPAREN PIPE slot-list PIPE . RPAREN
+    (39) regular-object -> LPAREN PIPE slot-list PIPE . code RPAREN
+    (1) code -> . expression PERIOD code
+    (2) code -> . expression PERIOD
+    (3) code -> . expression
+    (4) code -> . CARET expression PERIOD
+    (5) code -> . CARET expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    RPAREN          shift and go to state 100
+    CARET           shift and go to state 3
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    code                           shift and go to state 101
+    expression                     shift and go to state 2
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 80
+
+    (40) object-annotation -> LCBRAC RCBRAC . EQUAL string
+    (41) object-annotation -> LCBRAC RCBRAC . EQUAL string PERIOD
+
+    EQUAL           shift and go to state 102
+
+
+state 81
+
+    (49) annotated-slot-list -> LCBRAC string . slot-list RCBRAC
+    (46) slot-list -> . unannotated-slot-list slot-list
+    (47) slot-list -> .
+    (48) slot-list -> . annotated-slot-list slot-list
+    (50) unannotated-slot-list -> . slot PERIOD unannotated-slot-list
+    (51) unannotated-slot-list -> . slot
+    (52) unannotated-slot-list -> . slot PERIOD
+    (49) annotated-slot-list -> . LCBRAC string slot-list RCBRAC
+    (53) slot -> . data-slot
+    (54) slot -> . binary-slot
+    (55) slot -> . keyword-slot
+    (56) slot -> . argument-slot
+    (57) data-slot -> . slot-name
+    (58) data-slot -> . slot-name LARROW expression
+    (59) data-slot -> . slot-name EQUAL expression
+    (60) binary-slot -> . OPERATOR EQUAL regular-object
+    (61) binary-slot -> . LARROW EQUAL regular-object
+    (62) binary-slot -> . EQUAL EQUAL regular-object
+    (63) binary-slot -> . OPERATOR IDENTIFIER EQUAL regular-object
+    (64) binary-slot -> . LARROW IDENTIFIER EQUAL regular-object
+    (65) binary-slot -> . EQUAL IDENTIFIER EQUAL regular-object
+    (66) keyword-slot -> . SMALL_KEYWORD cap-keyword-list EQUAL regular-object
+    (67) keyword-slot -> . SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object
+    (72) argument-slot -> . COLON IDENTIFIER
+    (73) slot-name -> . IDENTIFIER
+    (74) slot-name -> . PARENT_NAME
+
+    RCBRAC          reduce using rule 47 (slot-list -> .)
+    LCBRAC          shift and go to state 75
+    OPERATOR        shift and go to state 66
+    LARROW          shift and go to state 65
+    EQUAL           shift and go to state 56
+    SMALL_KEYWORD   shift and go to state 68
+    COLON           shift and go to state 69
+    IDENTIFIER      shift and go to state 67
+    PARENT_NAME     shift and go to state 70
+
+    slot-list                      shift and go to state 103
+    unannotated-slot-list          shift and go to state 57
+    annotated-slot-list            shift and go to state 58
+    slot                           shift and go to state 59
+    data-slot                      shift and go to state 60
+    binary-slot                    shift and go to state 61
+    keyword-slot                   shift and go to state 62
+    argument-slot                  shift and go to state 63
+    slot-name                      shift and go to state 64
+
+state 82
+
+    (62) binary-slot -> EQUAL EQUAL . regular-object
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+
+    LPAREN          shift and go to state 105
+
+    regular-object                 shift and go to state 104
+
+state 83
+
+    (65) binary-slot -> EQUAL IDENTIFIER . EQUAL regular-object
+
+    EQUAL           shift and go to state 106
+
+
+state 84
+
+    (46) slot-list -> unannotated-slot-list slot-list .
+
+    PIPE            reduce using rule 46 (slot-list -> unannotated-slot-list slot-list .)
+    RCBRAC          reduce using rule 46 (slot-list -> unannotated-slot-list slot-list .)
+
+
+state 85
+
+    (48) slot-list -> annotated-slot-list slot-list .
+
+    PIPE            reduce using rule 48 (slot-list -> annotated-slot-list slot-list .)
+    RCBRAC          reduce using rule 48 (slot-list -> annotated-slot-list slot-list .)
+
+
+state 86
+
+    (50) unannotated-slot-list -> slot PERIOD . unannotated-slot-list
+    (52) unannotated-slot-list -> slot PERIOD .
+    (50) unannotated-slot-list -> . slot PERIOD unannotated-slot-list
+    (51) unannotated-slot-list -> . slot
+    (52) unannotated-slot-list -> . slot PERIOD
+    (53) slot -> . data-slot
+    (54) slot -> . binary-slot
+    (55) slot -> . keyword-slot
+    (56) slot -> . argument-slot
+    (57) data-slot -> . slot-name
+    (58) data-slot -> . slot-name LARROW expression
+    (59) data-slot -> . slot-name EQUAL expression
+    (60) binary-slot -> . OPERATOR EQUAL regular-object
+    (61) binary-slot -> . LARROW EQUAL regular-object
+    (62) binary-slot -> . EQUAL EQUAL regular-object
+    (63) binary-slot -> . OPERATOR IDENTIFIER EQUAL regular-object
+    (64) binary-slot -> . LARROW IDENTIFIER EQUAL regular-object
+    (65) binary-slot -> . EQUAL IDENTIFIER EQUAL regular-object
+    (66) keyword-slot -> . SMALL_KEYWORD cap-keyword-list EQUAL regular-object
+    (67) keyword-slot -> . SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object
+    (72) argument-slot -> . COLON IDENTIFIER
+    (73) slot-name -> . IDENTIFIER
+    (74) slot-name -> . PARENT_NAME
+
+    LCBRAC          reduce using rule 52 (unannotated-slot-list -> slot PERIOD .)
+    COLON           reduce using rule 52 (unannotated-slot-list -> slot PERIOD .)
+    PARENT_NAME     reduce using rule 52 (unannotated-slot-list -> slot PERIOD .)
+    PIPE            reduce using rule 52 (unannotated-slot-list -> slot PERIOD .)
+    RCBRAC          reduce using rule 52 (unannotated-slot-list -> slot PERIOD .)
+    OPERATOR        shift and go to state 66
+    LARROW          shift and go to state 65
+    EQUAL           shift and go to state 56
+    SMALL_KEYWORD   shift and go to state 68
+    IDENTIFIER      shift and go to state 67
+
+  ! OPERATOR        [ reduce using rule 52 (unannotated-slot-list -> slot PERIOD .) ]
+  ! LARROW          [ reduce using rule 52 (unannotated-slot-list -> slot PERIOD .) ]
+  ! EQUAL           [ reduce using rule 52 (unannotated-slot-list -> slot PERIOD .) ]
+  ! SMALL_KEYWORD   [ reduce using rule 52 (unannotated-slot-list -> slot PERIOD .) ]
+  ! IDENTIFIER      [ reduce using rule 52 (unannotated-slot-list -> slot PERIOD .) ]
+  ! COLON           [ shift and go to state 69 ]
+  ! PARENT_NAME     [ shift and go to state 70 ]
+
+    slot                           shift and go to state 59
+    unannotated-slot-list          shift and go to state 107
+    data-slot                      shift and go to state 60
+    binary-slot                    shift and go to state 61
+    keyword-slot                   shift and go to state 62
+    argument-slot                  shift and go to state 63
+    slot-name                      shift and go to state 64
+
+state 87
+
+    (58) data-slot -> slot-name LARROW . expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 108
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 88
+
+    (59) data-slot -> slot-name EQUAL . expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    expression                     shift and go to state 109
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 89
+
+    (61) binary-slot -> LARROW EQUAL . regular-object
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+
+    LPAREN          shift and go to state 105
+
+    regular-object                 shift and go to state 110
+
+state 90
+
+    (64) binary-slot -> LARROW IDENTIFIER . EQUAL regular-object
+
+    EQUAL           shift and go to state 111
+
+
+state 91
+
+    (60) binary-slot -> OPERATOR EQUAL . regular-object
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+
+    LPAREN          shift and go to state 105
+
+    regular-object                 shift and go to state 112
+
+state 92
+
+    (63) binary-slot -> OPERATOR IDENTIFIER . EQUAL regular-object
+
+    EQUAL           shift and go to state 113
+
+
+state 93
+
+    (66) keyword-slot -> SMALL_KEYWORD cap-keyword-list . EQUAL regular-object
+
+    EQUAL           shift and go to state 114
+
+
+state 94
+
+    (67) keyword-slot -> SMALL_KEYWORD IDENTIFIER . cap-keyword-id-list EQUAL regular-object
+    (70) cap-keyword-id-list -> . CAP_KEYWORD IDENTIFIER cap-keyword-id-list
+    (71) cap-keyword-id-list -> .
+
+    CAP_KEYWORD     shift and go to state 116
+    EQUAL           reduce using rule 71 (cap-keyword-id-list -> .)
+
+    cap-keyword-id-list            shift and go to state 115
+
+state 95
+
+    (68) cap-keyword-list -> CAP_KEYWORD . cap-keyword-list
+    (68) cap-keyword-list -> . CAP_KEYWORD cap-keyword-list
+    (69) cap-keyword-list -> .
+
+    CAP_KEYWORD     shift and go to state 95
+    EQUAL           reduce using rule 69 (cap-keyword-list -> .)
+
+    cap-keyword-list               shift and go to state 117
+
+state 96
+
+    (72) argument-slot -> COLON IDENTIFIER .
+
+    PERIOD          reduce using rule 72 (argument-slot -> COLON IDENTIFIER .)
+    LCBRAC          reduce using rule 72 (argument-slot -> COLON IDENTIFIER .)
+    OPERATOR        reduce using rule 72 (argument-slot -> COLON IDENTIFIER .)
+    LARROW          reduce using rule 72 (argument-slot -> COLON IDENTIFIER .)
+    EQUAL           reduce using rule 72 (argument-slot -> COLON IDENTIFIER .)
+    SMALL_KEYWORD   reduce using rule 72 (argument-slot -> COLON IDENTIFIER .)
+    COLON           reduce using rule 72 (argument-slot -> COLON IDENTIFIER .)
+    IDENTIFIER      reduce using rule 72 (argument-slot -> COLON IDENTIFIER .)
+    PARENT_NAME     reduce using rule 72 (argument-slot -> COLON IDENTIFIER .)
+    PIPE            reduce using rule 72 (argument-slot -> COLON IDENTIFIER .)
+    RCBRAC          reduce using rule 72 (argument-slot -> COLON IDENTIFIER .)
+
+
+state 97
+
+    (33) cap-keyword-expression-list -> CAP_KEYWORD expression . cap-keyword-expression-list
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+    (33) cap-keyword-expression-list -> . CAP_KEYWORD expression cap-keyword-expression-list
+    (34) cap-keyword-expression-list -> .
+
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+    LARROW          shift and go to state 30
+    EQUAL           shift and go to state 31
+    SMALL_KEYWORD   shift and go to state 32
+    CAP_KEYWORD     shift and go to state 72
+    PERIOD          reduce using rule 34 (cap-keyword-expression-list -> .)
+    $end            reduce using rule 34 (cap-keyword-expression-list -> .)
+    RBRAC           reduce using rule 34 (cap-keyword-expression-list -> .)
+    RPAREN          reduce using rule 34 (cap-keyword-expression-list -> .)
+    LCBRAC          reduce using rule 34 (cap-keyword-expression-list -> .)
+    COLON           reduce using rule 34 (cap-keyword-expression-list -> .)
+    PARENT_NAME     reduce using rule 34 (cap-keyword-expression-list -> .)
+    PIPE            reduce using rule 34 (cap-keyword-expression-list -> .)
+    RCBRAC          reduce using rule 34 (cap-keyword-expression-list -> .)
+
+  ! IDENTIFIER      [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! OPERATOR        [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! LARROW          [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! EQUAL           [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! SMALL_KEYWORD   [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+  ! CAP_KEYWORD     [ reduce using rule 34 (cap-keyword-expression-list -> .) ]
+
+    cap-keyword-expression-list    shift and go to state 118
+
+state 98
+
+    (42) block -> LBRAC PIPE slot-list PIPE . RBRAC
+    (43) block -> LBRAC PIPE slot-list PIPE . code RBRAC
+    (1) code -> . expression PERIOD code
+    (2) code -> . expression PERIOD
+    (3) code -> . expression
+    (4) code -> . CARET expression PERIOD
+    (5) code -> . CARET expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    RBRAC           shift and go to state 119
+    CARET           shift and go to state 3
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    code                           shift and go to state 120
+    expression                     shift and go to state 2
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 99
+
+    (36) regular-object -> LPAREN PIPE object-annotation slot-list PIPE . RPAREN
+    (37) regular-object -> LPAREN PIPE object-annotation slot-list PIPE . code RPAREN
+    (1) code -> . expression PERIOD code
+    (2) code -> . expression PERIOD
+    (3) code -> . expression
+    (4) code -> . CARET expression PERIOD
+    (5) code -> . CARET expression
+    (6) expression -> . constant
+    (7) expression -> . unary-message
+    (8) expression -> . LPAREN expression RPAREN
+    (9) expression -> . binary-message
+    (10) expression -> . keyword-message
+    (14) constant -> . object
+    (17) constant -> . INTEGER
+    (18) constant -> . INTEGER_WITH_BASE
+    (19) constant -> . DECIMAL
+    (20) constant -> . FLOAT
+    (21) constant -> . string
+    (11) unary-message -> . expression IDENTIFIER
+    (12) unary-message -> . IDENTIFIER
+    (13) unary-message -> . RESEND_UNARY
+    (23) binary-message -> . expression OPERATOR expression
+    (24) binary-message -> . expression LARROW expression
+    (25) binary-message -> . expression EQUAL expression
+    (26) binary-message -> . OPERATOR expression
+    (27) binary-message -> . LARROW expression
+    (28) binary-message -> . EQUAL expression
+    (29) binary-message -> . RESEND_BINARY expression
+    (30) keyword-message -> . expression SMALL_KEYWORD expression cap-keyword-expression-list
+    (31) keyword-message -> . SMALL_KEYWORD expression cap-keyword-expression-list
+    (32) keyword-message -> . RESEND_KEYWORD expression cap-keyword-expression-list
+    (15) object -> . regular-object
+    (16) object -> . block
+    (22) string -> . STRING
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+    (42) block -> . LBRAC PIPE slot-list PIPE RBRAC
+    (43) block -> . LBRAC PIPE slot-list PIPE code RBRAC
+    (44) block -> . LBRAC code RBRAC
+    (45) block -> . LBRAC RBRAC
+
+    RPAREN          shift and go to state 121
+    CARET           shift and go to state 3
+    LPAREN          shift and go to state 6
+    INTEGER         shift and go to state 10
+    INTEGER_WITH_BASE shift and go to state 11
+    DECIMAL         shift and go to state 12
+    FLOAT           shift and go to state 13
+    IDENTIFIER      shift and go to state 15
+    RESEND_UNARY    shift and go to state 16
+    OPERATOR        shift and go to state 17
+    LARROW          shift and go to state 18
+    EQUAL           shift and go to state 19
+    RESEND_BINARY   shift and go to state 20
+    SMALL_KEYWORD   shift and go to state 21
+    RESEND_KEYWORD  shift and go to state 22
+    STRING          shift and go to state 25
+    LBRAC           shift and go to state 26
+
+    code                           shift and go to state 122
+    expression                     shift and go to state 2
+    constant                       shift and go to state 4
+    unary-message                  shift and go to state 5
+    binary-message                 shift and go to state 7
+    keyword-message                shift and go to state 8
+    object                         shift and go to state 9
+    string                         shift and go to state 14
+    regular-object                 shift and go to state 23
+    block                          shift and go to state 24
+
+state 100
+
+    (38) regular-object -> LPAREN PIPE slot-list PIPE RPAREN .
+
+    PERIOD          reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    IDENTIFIER      reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    OPERATOR        reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    LARROW          reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    EQUAL           reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    SMALL_KEYWORD   reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    $end            reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    RBRAC           reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    RPAREN          reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    CAP_KEYWORD     reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    LCBRAC          reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    COLON           reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    PARENT_NAME     reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    PIPE            reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+    RCBRAC          reduce using rule 38 (regular-object -> LPAREN PIPE slot-list PIPE RPAREN .)
+
+
+state 101
+
+    (39) regular-object -> LPAREN PIPE slot-list PIPE code . RPAREN
+
+    RPAREN          shift and go to state 123
+
+
+state 102
+
+    (40) object-annotation -> LCBRAC RCBRAC EQUAL . string
+    (41) object-annotation -> LCBRAC RCBRAC EQUAL . string PERIOD
+    (22) string -> . STRING
+
+    STRING          shift and go to state 25
+
+    string                         shift and go to state 124
+
+state 103
+
+    (49) annotated-slot-list -> LCBRAC string slot-list . RCBRAC
+
+    RCBRAC          shift and go to state 125
+
+
+state 104
+
+    (62) binary-slot -> EQUAL EQUAL regular-object .
+
+    PERIOD          reduce using rule 62 (binary-slot -> EQUAL EQUAL regular-object .)
+    LCBRAC          reduce using rule 62 (binary-slot -> EQUAL EQUAL regular-object .)
+    OPERATOR        reduce using rule 62 (binary-slot -> EQUAL EQUAL regular-object .)
+    LARROW          reduce using rule 62 (binary-slot -> EQUAL EQUAL regular-object .)
+    EQUAL           reduce using rule 62 (binary-slot -> EQUAL EQUAL regular-object .)
+    SMALL_KEYWORD   reduce using rule 62 (binary-slot -> EQUAL EQUAL regular-object .)
+    COLON           reduce using rule 62 (binary-slot -> EQUAL EQUAL regular-object .)
+    IDENTIFIER      reduce using rule 62 (binary-slot -> EQUAL EQUAL regular-object .)
+    PARENT_NAME     reduce using rule 62 (binary-slot -> EQUAL EQUAL regular-object .)
+    PIPE            reduce using rule 62 (binary-slot -> EQUAL EQUAL regular-object .)
+    RCBRAC          reduce using rule 62 (binary-slot -> EQUAL EQUAL regular-object .)
+
+
+state 105
+
+    (35) regular-object -> LPAREN . RPAREN
+    (36) regular-object -> LPAREN . PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> LPAREN . PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> LPAREN . PIPE slot-list PIPE RPAREN
+    (39) regular-object -> LPAREN . PIPE slot-list PIPE code RPAREN
+
+    RPAREN          shift and go to state 35
+    PIPE            shift and go to state 36
+
+
+state 106
+
+    (65) binary-slot -> EQUAL IDENTIFIER EQUAL . regular-object
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+
+    LPAREN          shift and go to state 105
+
+    regular-object                 shift and go to state 126
+
+state 107
+
+    (50) unannotated-slot-list -> slot PERIOD unannotated-slot-list .
+
+    LCBRAC          reduce using rule 50 (unannotated-slot-list -> slot PERIOD unannotated-slot-list .)
+    OPERATOR        reduce using rule 50 (unannotated-slot-list -> slot PERIOD unannotated-slot-list .)
+    LARROW          reduce using rule 50 (unannotated-slot-list -> slot PERIOD unannotated-slot-list .)
+    EQUAL           reduce using rule 50 (unannotated-slot-list -> slot PERIOD unannotated-slot-list .)
+    SMALL_KEYWORD   reduce using rule 50 (unannotated-slot-list -> slot PERIOD unannotated-slot-list .)
+    COLON           reduce using rule 50 (unannotated-slot-list -> slot PERIOD unannotated-slot-list .)
+    IDENTIFIER      reduce using rule 50 (unannotated-slot-list -> slot PERIOD unannotated-slot-list .)
+    PARENT_NAME     reduce using rule 50 (unannotated-slot-list -> slot PERIOD unannotated-slot-list .)
+    PIPE            reduce using rule 50 (unannotated-slot-list -> slot PERIOD unannotated-slot-list .)
+    RCBRAC          reduce using rule 50 (unannotated-slot-list -> slot PERIOD unannotated-slot-list .)
+
+
+state 108
+
+    (58) data-slot -> slot-name LARROW expression .
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+
+    PERIOD          reduce using rule 58 (data-slot -> slot-name LARROW expression .)
+    LCBRAC          reduce using rule 58 (data-slot -> slot-name LARROW expression .)
+    LARROW          reduce using rule 58 (data-slot -> slot-name LARROW expression .)
+    EQUAL           reduce using rule 58 (data-slot -> slot-name LARROW expression .)
+    COLON           reduce using rule 58 (data-slot -> slot-name LARROW expression .)
+    PARENT_NAME     reduce using rule 58 (data-slot -> slot-name LARROW expression .)
+    PIPE            reduce using rule 58 (data-slot -> slot-name LARROW expression .)
+    RCBRAC          reduce using rule 58 (data-slot -> slot-name LARROW expression .)
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+    SMALL_KEYWORD   shift and go to state 32
+
+  ! OPERATOR        [ reduce using rule 58 (data-slot -> slot-name LARROW expression .) ]
+  ! SMALL_KEYWORD   [ reduce using rule 58 (data-slot -> slot-name LARROW expression .) ]
+  ! IDENTIFIER      [ reduce using rule 58 (data-slot -> slot-name LARROW expression .) ]
+  ! LARROW          [ shift and go to state 30 ]
+  ! EQUAL           [ shift and go to state 31 ]
+
+
+state 109
+
+    (59) data-slot -> slot-name EQUAL expression .
+    (11) unary-message -> expression . IDENTIFIER
+    (23) binary-message -> expression . OPERATOR expression
+    (24) binary-message -> expression . LARROW expression
+    (25) binary-message -> expression . EQUAL expression
+    (30) keyword-message -> expression . SMALL_KEYWORD expression cap-keyword-expression-list
+
+    PERIOD          reduce using rule 59 (data-slot -> slot-name EQUAL expression .)
+    LCBRAC          reduce using rule 59 (data-slot -> slot-name EQUAL expression .)
+    LARROW          reduce using rule 59 (data-slot -> slot-name EQUAL expression .)
+    EQUAL           reduce using rule 59 (data-slot -> slot-name EQUAL expression .)
+    COLON           reduce using rule 59 (data-slot -> slot-name EQUAL expression .)
+    PARENT_NAME     reduce using rule 59 (data-slot -> slot-name EQUAL expression .)
+    PIPE            reduce using rule 59 (data-slot -> slot-name EQUAL expression .)
+    RCBRAC          reduce using rule 59 (data-slot -> slot-name EQUAL expression .)
+    IDENTIFIER      shift and go to state 28
+    OPERATOR        shift and go to state 29
+    SMALL_KEYWORD   shift and go to state 32
+
+  ! OPERATOR        [ reduce using rule 59 (data-slot -> slot-name EQUAL expression .) ]
+  ! SMALL_KEYWORD   [ reduce using rule 59 (data-slot -> slot-name EQUAL expression .) ]
+  ! IDENTIFIER      [ reduce using rule 59 (data-slot -> slot-name EQUAL expression .) ]
+  ! LARROW          [ shift and go to state 30 ]
+  ! EQUAL           [ shift and go to state 31 ]
+
+
+state 110
+
+    (61) binary-slot -> LARROW EQUAL regular-object .
+
+    PERIOD          reduce using rule 61 (binary-slot -> LARROW EQUAL regular-object .)
+    LCBRAC          reduce using rule 61 (binary-slot -> LARROW EQUAL regular-object .)
+    OPERATOR        reduce using rule 61 (binary-slot -> LARROW EQUAL regular-object .)
+    LARROW          reduce using rule 61 (binary-slot -> LARROW EQUAL regular-object .)
+    EQUAL           reduce using rule 61 (binary-slot -> LARROW EQUAL regular-object .)
+    SMALL_KEYWORD   reduce using rule 61 (binary-slot -> LARROW EQUAL regular-object .)
+    COLON           reduce using rule 61 (binary-slot -> LARROW EQUAL regular-object .)
+    IDENTIFIER      reduce using rule 61 (binary-slot -> LARROW EQUAL regular-object .)
+    PARENT_NAME     reduce using rule 61 (binary-slot -> LARROW EQUAL regular-object .)
+    PIPE            reduce using rule 61 (binary-slot -> LARROW EQUAL regular-object .)
+    RCBRAC          reduce using rule 61 (binary-slot -> LARROW EQUAL regular-object .)
+
+
+state 111
+
+    (64) binary-slot -> LARROW IDENTIFIER EQUAL . regular-object
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+
+    LPAREN          shift and go to state 105
+
+    regular-object                 shift and go to state 127
+
+state 112
+
+    (60) binary-slot -> OPERATOR EQUAL regular-object .
+
+    PERIOD          reduce using rule 60 (binary-slot -> OPERATOR EQUAL regular-object .)
+    LCBRAC          reduce using rule 60 (binary-slot -> OPERATOR EQUAL regular-object .)
+    OPERATOR        reduce using rule 60 (binary-slot -> OPERATOR EQUAL regular-object .)
+    LARROW          reduce using rule 60 (binary-slot -> OPERATOR EQUAL regular-object .)
+    EQUAL           reduce using rule 60 (binary-slot -> OPERATOR EQUAL regular-object .)
+    SMALL_KEYWORD   reduce using rule 60 (binary-slot -> OPERATOR EQUAL regular-object .)
+    COLON           reduce using rule 60 (binary-slot -> OPERATOR EQUAL regular-object .)
+    IDENTIFIER      reduce using rule 60 (binary-slot -> OPERATOR EQUAL regular-object .)
+    PARENT_NAME     reduce using rule 60 (binary-slot -> OPERATOR EQUAL regular-object .)
+    PIPE            reduce using rule 60 (binary-slot -> OPERATOR EQUAL regular-object .)
+    RCBRAC          reduce using rule 60 (binary-slot -> OPERATOR EQUAL regular-object .)
+
+
+state 113
+
+    (63) binary-slot -> OPERATOR IDENTIFIER EQUAL . regular-object
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+
+    LPAREN          shift and go to state 105
+
+    regular-object                 shift and go to state 128
+
+state 114
+
+    (66) keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL . regular-object
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+
+    LPAREN          shift and go to state 105
+
+    regular-object                 shift and go to state 129
+
+state 115
+
+    (67) keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list . EQUAL regular-object
+
+    EQUAL           shift and go to state 130
+
+
+state 116
+
+    (70) cap-keyword-id-list -> CAP_KEYWORD . IDENTIFIER cap-keyword-id-list
+
+    IDENTIFIER      shift and go to state 131
+
+
+state 117
+
+    (68) cap-keyword-list -> CAP_KEYWORD cap-keyword-list .
+
+    EQUAL           reduce using rule 68 (cap-keyword-list -> CAP_KEYWORD cap-keyword-list .)
+
+
+state 118
+
+    (33) cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .
+
+    IDENTIFIER      reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    OPERATOR        reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    LARROW          reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    EQUAL           reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    SMALL_KEYWORD   reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    PERIOD          reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    $end            reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    RBRAC           reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    RPAREN          reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    CAP_KEYWORD     reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    LCBRAC          reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    COLON           reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    PARENT_NAME     reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    PIPE            reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+    RCBRAC          reduce using rule 33 (cap-keyword-expression-list -> CAP_KEYWORD expression cap-keyword-expression-list .)
+
+
+state 119
+
+    (42) block -> LBRAC PIPE slot-list PIPE RBRAC .
+
+    PERIOD          reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    IDENTIFIER      reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    OPERATOR        reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    LARROW          reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    EQUAL           reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    SMALL_KEYWORD   reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    $end            reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    RBRAC           reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    RPAREN          reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    CAP_KEYWORD     reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    LCBRAC          reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    COLON           reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    PARENT_NAME     reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    PIPE            reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+    RCBRAC          reduce using rule 42 (block -> LBRAC PIPE slot-list PIPE RBRAC .)
+
+
+state 120
+
+    (43) block -> LBRAC PIPE slot-list PIPE code . RBRAC
+
+    RBRAC           shift and go to state 132
+
+
+state 121
+
+    (36) regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .
+
+    PERIOD          reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    IDENTIFIER      reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    OPERATOR        reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    LARROW          reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    EQUAL           reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    SMALL_KEYWORD   reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    $end            reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    RBRAC           reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    RPAREN          reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    CAP_KEYWORD     reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    LCBRAC          reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    COLON           reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    PARENT_NAME     reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    PIPE            reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+    RCBRAC          reduce using rule 36 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE RPAREN .)
+
+
+state 122
+
+    (37) regular-object -> LPAREN PIPE object-annotation slot-list PIPE code . RPAREN
+
+    RPAREN          shift and go to state 133
+
+
+state 123
+
+    (39) regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .
+
+    PERIOD          reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    IDENTIFIER      reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    OPERATOR        reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    LARROW          reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    EQUAL           reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    SMALL_KEYWORD   reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    $end            reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    RBRAC           reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    RPAREN          reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    CAP_KEYWORD     reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    LCBRAC          reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    COLON           reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    PARENT_NAME     reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    PIPE            reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+    RCBRAC          reduce using rule 39 (regular-object -> LPAREN PIPE slot-list PIPE code RPAREN .)
+
+
+state 124
+
+    (40) object-annotation -> LCBRAC RCBRAC EQUAL string .
+    (41) object-annotation -> LCBRAC RCBRAC EQUAL string . PERIOD
+
+    LCBRAC          reduce using rule 40 (object-annotation -> LCBRAC RCBRAC EQUAL string .)
+    OPERATOR        reduce using rule 40 (object-annotation -> LCBRAC RCBRAC EQUAL string .)
+    LARROW          reduce using rule 40 (object-annotation -> LCBRAC RCBRAC EQUAL string .)
+    EQUAL           reduce using rule 40 (object-annotation -> LCBRAC RCBRAC EQUAL string .)
+    SMALL_KEYWORD   reduce using rule 40 (object-annotation -> LCBRAC RCBRAC EQUAL string .)
+    COLON           reduce using rule 40 (object-annotation -> LCBRAC RCBRAC EQUAL string .)
+    IDENTIFIER      reduce using rule 40 (object-annotation -> LCBRAC RCBRAC EQUAL string .)
+    PARENT_NAME     reduce using rule 40 (object-annotation -> LCBRAC RCBRAC EQUAL string .)
+    PIPE            reduce using rule 40 (object-annotation -> LCBRAC RCBRAC EQUAL string .)
+    PERIOD          shift and go to state 134
+
+
+state 125
+
+    (49) annotated-slot-list -> LCBRAC string slot-list RCBRAC .
+
+    LCBRAC          reduce using rule 49 (annotated-slot-list -> LCBRAC string slot-list RCBRAC .)
+    OPERATOR        reduce using rule 49 (annotated-slot-list -> LCBRAC string slot-list RCBRAC .)
+    LARROW          reduce using rule 49 (annotated-slot-list -> LCBRAC string slot-list RCBRAC .)
+    EQUAL           reduce using rule 49 (annotated-slot-list -> LCBRAC string slot-list RCBRAC .)
+    SMALL_KEYWORD   reduce using rule 49 (annotated-slot-list -> LCBRAC string slot-list RCBRAC .)
+    COLON           reduce using rule 49 (annotated-slot-list -> LCBRAC string slot-list RCBRAC .)
+    IDENTIFIER      reduce using rule 49 (annotated-slot-list -> LCBRAC string slot-list RCBRAC .)
+    PARENT_NAME     reduce using rule 49 (annotated-slot-list -> LCBRAC string slot-list RCBRAC .)
+    PIPE            reduce using rule 49 (annotated-slot-list -> LCBRAC string slot-list RCBRAC .)
+    RCBRAC          reduce using rule 49 (annotated-slot-list -> LCBRAC string slot-list RCBRAC .)
+
+
+state 126
+
+    (65) binary-slot -> EQUAL IDENTIFIER EQUAL regular-object .
+
+    PERIOD          reduce using rule 65 (binary-slot -> EQUAL IDENTIFIER EQUAL regular-object .)
+    LCBRAC          reduce using rule 65 (binary-slot -> EQUAL IDENTIFIER EQUAL regular-object .)
+    OPERATOR        reduce using rule 65 (binary-slot -> EQUAL IDENTIFIER EQUAL regular-object .)
+    LARROW          reduce using rule 65 (binary-slot -> EQUAL IDENTIFIER EQUAL regular-object .)
+    EQUAL           reduce using rule 65 (binary-slot -> EQUAL IDENTIFIER EQUAL regular-object .)
+    SMALL_KEYWORD   reduce using rule 65 (binary-slot -> EQUAL IDENTIFIER EQUAL regular-object .)
+    COLON           reduce using rule 65 (binary-slot -> EQUAL IDENTIFIER EQUAL regular-object .)
+    IDENTIFIER      reduce using rule 65 (binary-slot -> EQUAL IDENTIFIER EQUAL regular-object .)
+    PARENT_NAME     reduce using rule 65 (binary-slot -> EQUAL IDENTIFIER EQUAL regular-object .)
+    PIPE            reduce using rule 65 (binary-slot -> EQUAL IDENTIFIER EQUAL regular-object .)
+    RCBRAC          reduce using rule 65 (binary-slot -> EQUAL IDENTIFIER EQUAL regular-object .)
+
+
+state 127
+
+    (64) binary-slot -> LARROW IDENTIFIER EQUAL regular-object .
+
+    PERIOD          reduce using rule 64 (binary-slot -> LARROW IDENTIFIER EQUAL regular-object .)
+    LCBRAC          reduce using rule 64 (binary-slot -> LARROW IDENTIFIER EQUAL regular-object .)
+    OPERATOR        reduce using rule 64 (binary-slot -> LARROW IDENTIFIER EQUAL regular-object .)
+    LARROW          reduce using rule 64 (binary-slot -> LARROW IDENTIFIER EQUAL regular-object .)
+    EQUAL           reduce using rule 64 (binary-slot -> LARROW IDENTIFIER EQUAL regular-object .)
+    SMALL_KEYWORD   reduce using rule 64 (binary-slot -> LARROW IDENTIFIER EQUAL regular-object .)
+    COLON           reduce using rule 64 (binary-slot -> LARROW IDENTIFIER EQUAL regular-object .)
+    IDENTIFIER      reduce using rule 64 (binary-slot -> LARROW IDENTIFIER EQUAL regular-object .)
+    PARENT_NAME     reduce using rule 64 (binary-slot -> LARROW IDENTIFIER EQUAL regular-object .)
+    PIPE            reduce using rule 64 (binary-slot -> LARROW IDENTIFIER EQUAL regular-object .)
+    RCBRAC          reduce using rule 64 (binary-slot -> LARROW IDENTIFIER EQUAL regular-object .)
+
+
+state 128
+
+    (63) binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object .
+
+    PERIOD          reduce using rule 63 (binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object .)
+    LCBRAC          reduce using rule 63 (binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object .)
+    OPERATOR        reduce using rule 63 (binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object .)
+    LARROW          reduce using rule 63 (binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object .)
+    EQUAL           reduce using rule 63 (binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object .)
+    SMALL_KEYWORD   reduce using rule 63 (binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object .)
+    COLON           reduce using rule 63 (binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object .)
+    IDENTIFIER      reduce using rule 63 (binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object .)
+    PARENT_NAME     reduce using rule 63 (binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object .)
+    PIPE            reduce using rule 63 (binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object .)
+    RCBRAC          reduce using rule 63 (binary-slot -> OPERATOR IDENTIFIER EQUAL regular-object .)
+
+
+state 129
+
+    (66) keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object .
+
+    PERIOD          reduce using rule 66 (keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object .)
+    LCBRAC          reduce using rule 66 (keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object .)
+    OPERATOR        reduce using rule 66 (keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object .)
+    LARROW          reduce using rule 66 (keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object .)
+    EQUAL           reduce using rule 66 (keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object .)
+    SMALL_KEYWORD   reduce using rule 66 (keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object .)
+    COLON           reduce using rule 66 (keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object .)
+    IDENTIFIER      reduce using rule 66 (keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object .)
+    PARENT_NAME     reduce using rule 66 (keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object .)
+    PIPE            reduce using rule 66 (keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object .)
+    RCBRAC          reduce using rule 66 (keyword-slot -> SMALL_KEYWORD cap-keyword-list EQUAL regular-object .)
+
+
+state 130
+
+    (67) keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL . regular-object
+    (35) regular-object -> . LPAREN RPAREN
+    (36) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE RPAREN
+    (37) regular-object -> . LPAREN PIPE object-annotation slot-list PIPE code RPAREN
+    (38) regular-object -> . LPAREN PIPE slot-list PIPE RPAREN
+    (39) regular-object -> . LPAREN PIPE slot-list PIPE code RPAREN
+
+    LPAREN          shift and go to state 105
+
+    regular-object                 shift and go to state 135
+
+state 131
+
+    (70) cap-keyword-id-list -> CAP_KEYWORD IDENTIFIER . cap-keyword-id-list
+    (70) cap-keyword-id-list -> . CAP_KEYWORD IDENTIFIER cap-keyword-id-list
+    (71) cap-keyword-id-list -> .
+
+    CAP_KEYWORD     shift and go to state 116
+    EQUAL           reduce using rule 71 (cap-keyword-id-list -> .)
+
+    cap-keyword-id-list            shift and go to state 136
+
+state 132
+
+    (43) block -> LBRAC PIPE slot-list PIPE code RBRAC .
+
+    PERIOD          reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    IDENTIFIER      reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    OPERATOR        reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    LARROW          reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    EQUAL           reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    SMALL_KEYWORD   reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    $end            reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    RBRAC           reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    RPAREN          reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    CAP_KEYWORD     reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    LCBRAC          reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    COLON           reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    PARENT_NAME     reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    PIPE            reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+    RCBRAC          reduce using rule 43 (block -> LBRAC PIPE slot-list PIPE code RBRAC .)
+
+
+state 133
+
+    (37) regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .
+
+    PERIOD          reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    IDENTIFIER      reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    OPERATOR        reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    LARROW          reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    EQUAL           reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    SMALL_KEYWORD   reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    $end            reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    RBRAC           reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    RPAREN          reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    CAP_KEYWORD     reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    LCBRAC          reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    COLON           reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    PARENT_NAME     reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    PIPE            reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+    RCBRAC          reduce using rule 37 (regular-object -> LPAREN PIPE object-annotation slot-list PIPE code RPAREN .)
+
+
+state 134
+
+    (41) object-annotation -> LCBRAC RCBRAC EQUAL string PERIOD .
+
+    LCBRAC          reduce using rule 41 (object-annotation -> LCBRAC RCBRAC EQUAL string PERIOD .)
+    OPERATOR        reduce using rule 41 (object-annotation -> LCBRAC RCBRAC EQUAL string PERIOD .)
+    LARROW          reduce using rule 41 (object-annotation -> LCBRAC RCBRAC EQUAL string PERIOD .)
+    EQUAL           reduce using rule 41 (object-annotation -> LCBRAC RCBRAC EQUAL string PERIOD .)
+    SMALL_KEYWORD   reduce using rule 41 (object-annotation -> LCBRAC RCBRAC EQUAL string PERIOD .)
+    COLON           reduce using rule 41 (object-annotation -> LCBRAC RCBRAC EQUAL string PERIOD .)
+    IDENTIFIER      reduce using rule 41 (object-annotation -> LCBRAC RCBRAC EQUAL string PERIOD .)
+    PARENT_NAME     reduce using rule 41 (object-annotation -> LCBRAC RCBRAC EQUAL string PERIOD .)
+    PIPE            reduce using rule 41 (object-annotation -> LCBRAC RCBRAC EQUAL string PERIOD .)
+
+
+state 135
+
+    (67) keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object .
+
+    PERIOD          reduce using rule 67 (keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object .)
+    LCBRAC          reduce using rule 67 (keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object .)
+    OPERATOR        reduce using rule 67 (keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object .)
+    LARROW          reduce using rule 67 (keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object .)
+    EQUAL           reduce using rule 67 (keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object .)
+    SMALL_KEYWORD   reduce using rule 67 (keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object .)
+    COLON           reduce using rule 67 (keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object .)
+    IDENTIFIER      reduce using rule 67 (keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object .)
+    PARENT_NAME     reduce using rule 67 (keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object .)
+    PIPE            reduce using rule 67 (keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object .)
+    RCBRAC          reduce using rule 67 (keyword-slot -> SMALL_KEYWORD IDENTIFIER cap-keyword-id-list EQUAL regular-object .)
+
+
+state 136
+
+    (70) cap-keyword-id-list -> CAP_KEYWORD IDENTIFIER cap-keyword-id-list .
+
+    EQUAL           reduce using rule 70 (cap-keyword-id-list -> CAP_KEYWORD IDENTIFIER cap-keyword-id-list .)
+

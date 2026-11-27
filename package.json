@@ -1,0 +1,13 @@
+{
+  "name": "self-browser-poc",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Run Self in the browser on an existing interpreter compiled/loaded via WebAssembly",
+  "scripts": {
+    "start": "node scripts/bundle.mjs && node serve.mjs",
+    "bundle": "node scripts/bundle.mjs",
+    "test": "python scripts/test_interpreter.py"
+  }
+}
