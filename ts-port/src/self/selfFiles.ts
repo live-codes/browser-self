@@ -1,19 +1,14 @@
 import { Messages, formatMessage } from "./messages";
 import { SelfException } from "./errors";
+import { SELF_FILES } from "./selfFiles.generated";
 
-// Vite inlines every .self file at build time; the map is also the virtual
-// filesystem used by the _RunScript primitive (and by the browser app).
-const modules = import.meta.glob("./self_files/**/*.self", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
-
+// The generated map holds `?raw` imports, which Vite understands natively and the package build
+// loads as text. It is also the virtual filesystem used by the _RunScript primitive.
 const normalizeNewlines = (value: string): string => value.replace(/\r\n?/g, "\n");
 
 const files = new Map<string, string>();
-for (const [path, contents] of Object.entries(modules)) {
-  files.set(path.replace(/^\.\/self_files\//, ""), normalizeNewlines(contents));
+for (const [path, contents] of Object.entries(SELF_FILES)) {
+  files.set(path, normalizeNewlines(contents));
 }
 
 function normalize(path: string): string {

@@ -1,22 +1,59 @@
 {
-  "name": "self-ts",
+  "name": "@live-codes/self",
   "version": "0.1.0",
-  "private": true,
-  "description": "TypeScript port of pinneyja/self-interpreter, running in the browser",
+  "description": "Run Self in the browser or in Node, on a TypeScript implementation of the Self interpreter",
+  "keywords": [
+    "browser",
+    "interpreter",
+    "livecodes",
+    "playground",
+    "self",
+    "self-language",
+    "typescript"
+  ],
+  "license": "MIT",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
+    "screenshot.png"
+  ],
   "type": "module",
+  "main": "./dist/self.js",
+  "module": "./dist/self.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/self.js",
+      "default": "./dist/self.js"
+    },
+    "./iife": "./dist/self.global.js",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "dev": "vp dev",
     "build": "vp build",
+    "build:package": "node scripts/generate-self-files.mjs && node scripts/build-package.mjs && tsc -p tsconfig.build.json",
+    "build:all": "npm run build:package && npm run build",
+    "generate:self-files": "node scripts/generate-self-files.mjs",
     "preview": "vp preview",
     "test": "vp test",
+    "test:bundle": "node --test \"test/*.test.mjs\"",
+    "test:all": "npm run build:package && npm test && npm run test:bundle",
     "typecheck": "tsc --noEmit",
     "check": "vp check"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "typescript": "^7.0.2",
     "vite-plus": "1.8.0"
   },
   "engines": {
-    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+    "node": ">=20"
   }
 }

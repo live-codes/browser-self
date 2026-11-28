@@ -3,10 +3,13 @@
 A proof-of-concept page that runs **Self** entirely in the browser. No server
 executes user code and nothing is uploaded.
 
-> **TypeScript port:** [`ts-port/`](ts-port/README.md) is a complete client-side
-> TypeScript port of the same interpreter, built with Vite+. It has a real
-> self-hosted parser and object model (no Python/Pyodide), 166 ported tests, and
-> runs with `npm install && npm run dev` inside that directory.
+> **TypeScript port / npm package:** [`ts-port/`](ts-port/README.md) is
+> `@live-codes/self` — a complete client-side TypeScript port of the same
+> interpreter, built with Vite+. It has a real self-hosted parser and object
+> model (no Python/Pyodide), 166 ported tests, and runs with
+> `npm install && npm run dev` inside that directory. The publishable artifacts
+> are `ts-port/dist/self.js` (ESM) and `ts-port/dist/self.global.js` (IIFE,
+> `self.selfTs`); build them with `npm run build:package`.
 
 ```bash
 npm start          # regenerates the bundle, then serves http://localhost:4180

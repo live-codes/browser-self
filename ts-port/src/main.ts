@@ -1,14 +1,4 @@
-import {
-  formatFloat,
-  Interpreter,
-  Parser,
-  SelfFloat,
-  SelfInteger,
-  SelfString,
-  SelfTrue,
-  SelfFalse,
-} from "./self";
-import { getOutput, resetOutput } from "./self/output";
+import { createInterpreter, type SelfInterpreter } from "./index";
 import "./style.css";
 
 const EXAMPLES = [
@@ -40,8 +30,7 @@ const statusEl = document.getElementById("status") as HTMLSpanElement;
 
 let ready = false;
 let busy = false;
-let interpreter: Interpreter | null = null;
-let parser: Parser | null = null;
+let runtime: SelfInterpreter | null = null;
 
 function setStatus(text: string, kind = ""): void {
   statusEl.textContent = text;
@@ -75,88 +64,60 @@ function showPlaceholder(text: string): void {
   outEl.textContent = text;
 }
 
-function printable(value: any): string {
-  if (value instanceof SelfInteger) return String(value.getValue());
-  if (value instanceof SelfFloat) return formatFloat(value.getValue());
-  if (value instanceof SelfString) return `'${value.getValue()}'`;
-  if (value instanceof SelfTrue) return "true";
-  if (value instanceof SelfFalse) return "false";
-  try {
-    const printed = value.passUnaryMessage("printString");
-    if (printed instanceof SelfString) {
-      const text = printed.getValue();
-      if (text.length <= 140) return text;
-    }
-  } catch {
-    // objects do not always have a concise printString
-  }
-  return "";
-}
-
-function run(): void {
-  if (!ready || busy || !interpreter || !parser) return;
+async function run(): Promise<void> {
+  if (!ready || busy || !runtime) return;
   const source = codeEl.value;
   if (source.trim() === "") return;
 
   setBusy(true);
   setStatus("running…");
-  setTimeout(() => {
-    const started = performance.now();
-    resetOutput();
-    let value: any;
-    let error = "";
-    try {
-      value = interpreter!.interpret(parser!.parse(source));
-    } catch (caught) {
-      error = (caught as Error).message;
-    }
-    const elapsed = performance.now() - started;
-    const output = getOutput();
-    const result = error ? "" : printable(value);
-
+  try {
+    const result = await runtime.run(source);
     clearOutput();
     let wrote = false;
-    if (output) {
-      appendLine(output);
+    if (result.output) {
+      appendLine(result.output);
       wrote = true;
     }
-    if (error) {
-      appendLine(error, "err");
+    if (result.errors.length > 0) {
+      appendLine(result.errors[0], "err");
       wrote = true;
     }
-    if (result) {
-      appendLine(`=> ${result}\n`, "result");
+    if (result.result) {
+      appendLine(`=> ${result.result}\n`, "result");
       wrote = true;
     }
     if (!wrote) showPlaceholder("the program printed nothing and returned no value");
     setStatus(
-      error ? `error · ${elapsed.toFixed(0)} ms` : `ok · ${elapsed.toFixed(0)} ms`,
-      error ? "err" : "ok",
+      result.exitCode === 0 ? `ok · ${result.durationMs} ms` : `error · ${result.durationMs} ms`,
+      result.exitCode === 0 ? "ok" : "err",
     );
+  } catch (error) {
+    clearOutput();
+    appendLine((error as Error).message, "err");
+    setStatus("error", "err");
+  } finally {
     setBusy(false);
-  }, 20);
+  }
 }
 
 function boot(): void {
   setBusy(true);
   setStatus("booting Self world…");
-  setTimeout(() => {
+  setTimeout(async () => {
     try {
-      interpreter = new Interpreter();
-      interpreter.initializeBootstrap();
-      parser = new Parser();
-      // The trimmed core world has no scheduler; String>>print checks it before
-      // falling back to the _StringPrint primitive.
-      interpreter.interpret(
-        parser.parse(
-          "lobby _AddSlots: (| scheduler = (| parent* = lobby. isRunning = (| | false) |) |).",
-        ),
-      );
+      runtime = await createInterpreter({
+        onProgress: (value) => {
+          if (value === 0) setStatus("booting Self world…");
+        },
+      });
       ready = true;
       setBusy(false);
       setStatus("ready");
       showPlaceholder("Press Run (or Ctrl/Cmd + Enter).");
     } catch (error) {
+      ready = false;
+      setBusy(false);
       setStatus("startup failed", "err");
       clearOutput();
       appendLine((error as Error).message, "err");
@@ -176,12 +137,12 @@ examplesEl.addEventListener("change", () => {
   const example = EXAMPLES[Number(examplesEl.value)];
   if (!example) return;
   codeEl.value = example.code;
-  if (ready) run();
+  if (ready) void run();
 });
 codeEl.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
     event.preventDefault();
-    run();
+    void run();
   }
 });
 
