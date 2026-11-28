@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Self — TypeScript port</title>
+  </head>
+  <body>
+    <header>
+      <h1>Self <span>●</span></h1>
+      <span class="muted"
+        >the prototype-based language, ported to TypeScript — no server, no upload</span
+      >
+      <span id="status">starting…</span>
+    </header>
+
+    <main>
+      <section class="pane">
+        <div class="pane-head">
+          code
+          <select id="examples" aria-label="Examples" disabled></select>
+          <span class="hint">Ctrl/⌘ + Enter to run</span>
+          <button id="run" disabled>Run</button>
+        </div>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off">
+'Hello from TypeScript!' printLine.
+
+1 to: 5 Do: [|:i| i printLine].</textarea>
+      </section>
+
+      <section class="pane">
+        <div class="pane-head">output</div>
+        <pre id="out" class="placeholder" aria-live="polite">Booting the Self world…</pre>
+      </section>
+    </main>
+
+    <footer>
+      A TypeScript port of <code>pinneyja/self-interpreter</code> — parser, object model,
+      primitives, core Self world, and tests all run client-side. No WebAssembly and no backend.
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

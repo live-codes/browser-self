@@ -3,6 +3,11 @@
 A proof-of-concept page that runs **Self** entirely in the browser. No server
 executes user code and nothing is uploaded.
 
+> **TypeScript port:** [`ts-port/`](ts-port/README.md) is a complete client-side
+> TypeScript port of the same interpreter, built with Vite+. It has a real
+> self-hosted parser and object model (no Python/Pyodide), 166 ported tests, and
+> runs with `npm install && npm run dev` inside that directory.
+
 ```bash
 npm start          # regenerates the bundle, then serves http://localhost:4180
 npm test           # 9 real interpreter cases, using the same vendored files
@@ -53,6 +58,11 @@ The short version, with references and evidence in [FINDINGS.md](FINDINGS.md):
 If exact official-VM semantics are required later, the practical browser route
 is to boot the real 32-bit Linux binary under an x86 emulator (v86), as the
 `browser-bash` VM spike does for Bash — not a WASM compile.
+
+Brython was also evaluated as a lighter alternative to Pyodide. It needs PLY
+compatibility shims, bundled core files, and is far slower (42–44 s for a numeric
+subset; the full core did not finish in five minutes). See
+[BRYTHON.md](BRYTHON.md).
 
 ## How the page works
 

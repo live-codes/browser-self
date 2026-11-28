@@ -1,0 +1,22 @@
+{
+  "name": "self-ts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript port of pinneyja/self-interpreter, running in the browser",
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "test": "vp test",
+    "typecheck": "tsc --noEmit",
+    "check": "vp check"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite-plus": "1.8.0"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  }
+}
